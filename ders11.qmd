@@ -9,5 +9,30 @@ typora-copy-images-to: images
 
 ## Galaxy üzerinde makine öğrenmesi
 
+Bu içerik "[Machine learning: classification and regression](https://training.galaxyproject.org/training-material/topics/statistics/tutorials/classification_regression/tutorial.html)" başlıklı çalışmadan alınmıştır.
 
 
+## Denetimli vs. Denetimsiz öğrenme
+
+![](images/makine-ogrenmesi.png)
+
+[Kaynak](https://medium.com/@banu.akca/maki%CC%87ne-%C3%B6%C4%9Freni%CC%87mi%CC%87nde-model-de%C4%9Ferlendi%CC%87rme-tekni%CC%87kleri%CC%87-5d6b71391bc7)
+
+### Video açıklama
+
+{{< video https://www.youtube.com/embed/PZfavruN32k >}}
+
+## Sınıflandırma / Classification
+
+## Regresyon / Regression
+
+
+::: {.callout-caution collapse="true"}
+## Expand To Learn About Collapse
+
+This is an example of a 'folded' caution callout that can be expanded by the user. You can use `collapse="true"` to collapse it by default or `collapse="false"` to make a collapsible callout that is expanded by default.
+:::
+
+::: {.callout-tip title="Tip with Title"}
+This is a callout with a title.
+:::

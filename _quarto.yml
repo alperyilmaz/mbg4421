@@ -6,13 +6,15 @@ execute:
   freeze: auto
 
 website:
-  title: "MBG4421 Bioinformatics"
+  title: "MBG4421 Biyoinformatik"
   navbar:
     left:
       - href: index.qmd
         text: Ana Sayfa
       - href: about.qmd
         text: Hakkında
+      - href: notlar.qmd
+        text: Notlar
 format:
   html:
     theme: cosmo

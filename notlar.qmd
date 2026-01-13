@@ -1,0 +1,26 @@
+---
+title: "Notlar"
+format: html
+---
+
+Quiz ve Vize notlarınızı aşağıdaki tabloda görebilirsiniz.
+
+
+```{r}
+#| echo: false
+#| warning: false
+library(gt)
+
+readr::read_csv("quiz3-vize2.csv") |>
+gt() |>
+cols_align(
+  align = c("center"),
+  columns = everything()
+) |>
+sub_missing(
+  columns = everything(),
+  rows = everything(),
+  missing_text = "-"
+) 
+```
+
