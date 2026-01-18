@@ -5,13 +5,14 @@ format: html
 
 Quiz ve Vize notlarınızı aşağıdaki tabloda görebilirsiniz.
 
+Quiz1-gr2'de 3 öğrencinin kağıdında isim yoktu. Bu öğrenciler lütfen kontağa geçsinler.
 
 ```{r}
 #| echo: false
 #| warning: false
 library(gt)
 
-readr::read_csv("quiz3-vize2.csv") |>
+readr::read_csv("all-quiz-vize.csv") |>
 gt() |>
 cols_align(
   align = c("center"),
