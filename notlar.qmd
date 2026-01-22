@@ -3,6 +3,8 @@ title: "Notlar"
 format: html
 ---
 
+## Quiz ve Ara Sınav
+
 Quiz ve Vize notlarınızı aşağıdaki tabloda görebilirsiniz.
 
 Quiz1-gr2'de 3 öğrencinin kağıdında isim yoktu. Bu öğrenciler lütfen kontağa geçsinler.
@@ -25,3 +27,30 @@ sub_missing(
 ) 
 ```
 
+# Yoklama
+
+Yoklamalarınız sayıldı ve hesaba katıldı. Grup1'de 11 ders, Grup2'de 9 ders yapılmış olup, aşağıdaki tabloya göre puanlama yapıldı.
+
+Grup1 için:
+
+|Katılım sayısı | Puan |
+|:-------------:|:----:|
+| 11            | 5    |
+| 10-9          | 4    |
+| 8-7           | 3    |
+| 6             | 2    |
+| 5             | 1    |
+|0-4            | 0    | 
+
+Grup2 için:
+
+|Katılım sayısı | Puan |
+|:-------------:|:----:|
+| 9             | 5    |
+| 8             | 4    |
+| 7             | 3    |
+| 6             | 2    |
+| 5             | 1    |
+|0-4            | 0    |
+
+Katılım sayılarını 100 üzerinden sisteme girmem gerektiği için bu sayıları 20 ile çarpıp OBS sistemine yükledim. Katılım katkısı %5 olduğu için, yukarıdaki sayılar kadar dönem sonu notunuza eklenmiş olacaktır. 
