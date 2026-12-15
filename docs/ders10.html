@@ -161,19 +161,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#birleştirme-assembly" id="toc-birleştirme-assembly" class="nav-link" data-scroll-target="#birleştirme-assembly">Birleştirme (assembly)</a></li>
   <li><a href="#gruplama-binning" id="toc-gruplama-binning" class="nav-link" data-scroll-target="#gruplama-binning">Gruplama (binning)</a></li>
   </ul></li>
-  <li><a href="#amplikon-analizi-16s-dada2" id="toc-amplikon-analizi-16s-dada2" class="nav-link" data-scroll-target="#amplikon-analizi-16s-dada2">Amplikon analizi (16S, DADA2)</a>
-  <ul class="collapse">
-  <li><a href="#çalışma" id="toc-çalışma" class="nav-link" data-scroll-target="#çalışma">Çalışma</a></li>
-  <li><a href="#dada2-analiz-adımları" id="toc-dada2-analiz-adımları" class="nav-link" data-scroll-target="#dada2-analiz-adımları">DADA2 analiz adımları</a></li>
-  <li><a href="#sonuçlar" id="toc-sonuçlar" class="nav-link" data-scroll-target="#sonuçlar">Sonuçlar</a>
-  <ul class="collapse">
-  <li><a href="#okuma-kalitesi" id="toc-okuma-kalitesi" class="nav-link" data-scroll-target="#okuma-kalitesi">Okuma kalitesi</a></li>
-  <li><a href="#hata-modeli" id="toc-hata-modeli" class="nav-link" data-scroll-target="#hata-modeli">Hata modeli</a></li>
-  <li><a href="#alfa-çeşitliliği" id="toc-alfa-çeşitliliği" class="nav-link" data-scroll-target="#alfa-çeşitliliği">Alfa çeşitliliği</a></li>
-  <li><a href="#ordinasyon-beta-çeşitliliği" id="toc-ordinasyon-beta-çeşitliliği" class="nav-link" data-scroll-target="#ordinasyon-beta-çeşitliliği">Ordinasyon (beta çeşitliliği)</a></li>
-  <li><a href="#aile-düzeyinde-bolluk" id="toc-aile-düzeyinde-bolluk" class="nav-link" data-scroll-target="#aile-düzeyinde-bolluk">Aile düzeyinde bolluk</a></li>
-  </ul></li>
-  </ul></li>
   <li><a href="#shotgun-metagenomik-taksonomik-profilleme-uygulama" id="toc-shotgun-metagenomik-taksonomik-profilleme-uygulama" class="nav-link" data-scroll-target="#shotgun-metagenomik-taksonomik-profilleme-uygulama">Shotgun metagenomik: Taksonomik profilleme (uygulama)</a></li>
   <li><a href="#özet-amplikon-vs.-shotgun" id="toc-özet-amplikon-vs.-shotgun" class="nav-link" data-scroll-target="#özet-amplikon-vs.-shotgun">Özet: Amplikon vs.&nbsp;Shotgun</a></li>
   </ul>
@@ -667,109 +654,6 @@ Shotgun:         ~ ? okuma</code></pre>
 </div>
 <p>Dizileme verisinden contig’ler oluşturulduktan sonra binning; bu contig’leri genetik benzerlik, kapsam (coverage) ve diğer özelliklerine göre ayırıp sınıflandırarak karışık örnekten tek tek mikrobiyal genomların (MAG: metagenome-assembled genome) yeniden oluşturulmasına yardımcı olur.</p>
 <p><a href="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/introduction/slides.html#1">Sunum kaynağı: Introduction to Microbiome Analysis (GTN)</a> — Yazarlar: Paul Zierep, Bérénice Batut, Saskia Hiltemann. İçerik <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> lisansı ile paylaşılmıştır.</p>
-</section>
-</section>
-<section id="amplikon-analizi-16s-dada2" class="level1">
-<h1>Amplikon analizi (16S, DADA2)</h1>
-<p>Bu bölümdeki sonuçlar “<a href="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/tutorial.html">Building an amplicon sequence variant (ASV) table from 16S data using DADA2</a>” başlıklı materyalden alınmıştır. Uygulamanın adım sayısı fazla olduğundan derste sadece sonuçlarını inceleyeceğiz. Uygulama sayfasında tüm adımları tek seferde çalıştıran bir Galaxy iş akışı (workflow) da mevcuttur.</p>
-<section id="çalışma" class="level2">
-<h2 class="anchored" data-anchor-id="çalışma">Çalışma</h2>
-<p><img src="images/experiment_setup_1734416647.png" class="img-fluid"></p>
-<p><a href="https://training.galaxyproject.org/training-material/topics/microbiome/tutorials/mothur-miseq-sop-short/tutorial.html#understanding-our-input-data">kaynak</a></p>
-<p>Veri seti Schloss laboratuvarının çalışmasından gelmektedir: sütten kesilen farelerden 365 gün boyunca her gün dışkı örneği toplanmış ve 16S rRNA geninin V4 bölgesi Illumina MiSeq ile (2x250 bp) dizilenmiştir. Araştırmacılar, sütten kesildikten sonraki ilk 10 gündeki hızlı kilo artışının mikrobiyomun kararlılığını, 140-150. günlerdeki mikrobiyoma kıyasla etkileyip etkilemediğini merak etmişlerdir. Uygulamada tek bir farenin 20 farklı zaman noktasındaki örnekleri (10 erken, 10 geç) kullanılmaktadır.</p>
-<p>Bu veri seti klasik <strong>mothur MiSeq SOP</strong> uygulamasında da kullanılan veri setidir. mothur OTU tabanlı geleneksel bir yaklaşımdır; günümüzde amplikon analizlerinde ağırlıklı olarak ASV tabanlı <strong>DADA2</strong> ve <strong>QIIME 2</strong> kullanılmaktadır.</p>
-</section>
-<section id="dada2-analiz-adımları" class="level2">
-<h2 class="anchored" data-anchor-id="dada2-analiz-adımları">DADA2 analiz adımları</h2>
-<p>DADA2’nin çıktısı bir <strong>ASV tablosudur</strong>: sütunlar örnekleri, satırlar ASV’leri gösterir ve her hücre o ASV’nin o örnekte kaç kez gözlendiğini belirtir. Bu tablo geleneksel OTU tablosuna benzer, ancak OTU1, OTU2 gibi soyut birimler yerine “gerçek” dizi varyantlarının dizilerini içerir. DADA2, amplikon dizileme sırasında oluşan hataları modelleyen bir algoritma kullanır ve bu hata modeli sayesinde örneğin gerçek kompozisyonunu tahmin eder. Yayınlanan karşılaştırmalara göre DADA2, OTU yöntemlerinin kaçırdığı gerçek biyolojik varyasyonu yakalarken daha az sahte (spurious) dizi üretir.</p>
-<p>Analiz akışı:</p>
-<ol type="1">
-<li>Okumaların hazırlanması
-<ol type="1">
-<li>Okuma kalite profillerinin incelenmesi</li>
-<li>Filtreleme ve kırpma</li>
-<li>Hata oranlarının öğrenilmesi (hata modeli)</li>
-<li>Örnek kompozisyonunun çıkarımı (denoising)</li>
-<li>İleri/geri okumaların birleştirilmesi</li>
-</ol></li>
-<li>Dizi tablosunun oluşturulması
-<ol type="1">
-<li>Dizi (ASV) tablosu</li>
-<li>Kimeraların uzaklaştırılması</li>
-</ol></li>
-<li>Taksonomi ataması (SILVA veritabanı, naive Bayes sınıflandırıcı)</li>
-<li>phyloseq ile ASV’lerin incelenmesi (çeşitlilik, ordinasyon, bolluk grafikleri)</li>
-</ol>
-</section>
-<section id="sonuçlar" class="level2">
-<h2 class="anchored" data-anchor-id="sonuçlar">Sonuçlar</h2>
-<section id="okuma-kalitesi" class="level3">
-<h3 class="anchored" data-anchor-id="okuma-kalitesi">Okuma kalitesi</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_forward.png" class="img-fluid figure-img"></p>
-<figcaption>İleri okumaların kalite profilleri (X ekseni: okuma uzunluğu, Y ekseni: kalite skoru)</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_reverse.png" class="img-fluid figure-img"></p>
-<figcaption>Geri okumaların kalite profilleri</figcaption>
-</figure>
-</div>
-<p>Geri (reverse) okumaların kalitesi okumanın sonuna doğru belirgin şekilde düşmektedir. Bu nedenle ileri okumalar 240, geri okumalar 160 bazda kırpılmıştır.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_reverse_after_filter_trim.png" class="img-fluid figure-img"></p>
-<figcaption>Kırpma ve filtrelemeden sonra geri okumaların kalite profilleri</figcaption>
-</figure>
-</div>
-</section>
-<section id="hata-modeli" class="level3">
-<h3 class="anchored" data-anchor-id="hata-modeli">Hata modeli</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/learnErrors_forward.png" class="img-fluid figure-img"></p>
-<figcaption>İleri okumalar için her olası baz dönüşümünün kalite skoruna bağlı hata oranları</figcaption>
-</figure>
-</div>
-<p>DADA2 her veri seti için ayrı bir hata modeli öğrenir. Grafikte noktalar gözlenen hata oranlarını, siyah çizgi ise tahmin edilen hata oranlarını gösterir. Beklendiği gibi kalite skoru arttıkça hata oranı düşmektedir. ASV’lerin dizileme hatalarından ayırt edilebilmesi bu modele dayanır.</p>
-</section>
-<section id="alfa-çeşitliliği" class="level3">
-<h3 class="anchored" data-anchor-id="alfa-çeşitliliği">Alfa çeşitliliği</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/alphadiversity_metrics.png" class="img-fluid figure-img"></p>
-<figcaption>α çeşitliliğinin açıklaması</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/alpha_diversity.png" class="img-fluid figure-img"></p>
-<figcaption>Shannon ve Simpson indekslerine göre α çeşitliliği (X ekseni: gün, renk: erken/geç)</figcaption>
-</figure>
-</div>
-</section>
-<section id="ordinasyon-beta-çeşitliliği" class="level3">
-<h3 class="anchored" data-anchor-id="ordinasyon-beta-çeşitliliği">Ordinasyon (beta çeşitliliği)</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/ordination.png" class="img-fluid figure-img"></p>
-<figcaption>NMDS ordinasyon grafiği; kırmızı noktalar erken, mavi noktalar geç örnekler</figcaption>
-</figure>
-</div>
-<p>Ordinasyon grafiğinde erken ve geç örnekler birbirinden ayrışmaktadır. Yani farenin bağırsak mikrobiyomu sütten kesildikten hemen sonraki dönemde, 140-150. günlerdekinden farklıdır. Bu sonuç çalışmanın temel sorusuna verilen cevaptır.</p>
-</section>
-<section id="aile-düzeyinde-bolluk" class="level3">
-<h3 class="anchored" data-anchor-id="aile-düzeyinde-bolluk">Aile düzeyinde bolluk</h3>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/barplot2.png" class="img-fluid figure-img"></p>
-<figcaption>Aile düzeyinde yığılmış bolluk grafiği (500’den fazla okuması olan taksonlar)</figcaption>
-</figure>
-</div>
-<p>Her çubuk bir örneği, renkler ise bakteri ailelerini gösterir. Okunabilirlik için yalnızca 500’den fazla okuma sayısına sahip taksonlar gösterilmiştir.</p>
-</section>
 </section>
 </section>
 <section id="shotgun-metagenomik-taksonomik-profilleme-uygulama" class="level1">

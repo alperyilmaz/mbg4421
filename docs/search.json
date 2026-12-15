@@ -728,27 +728,6 @@
     "text": "Gruplama (binning)\n\n\n\nBinning örneği\n\n\nDizileme verisinden contig’ler oluşturulduktan sonra binning; bu contig’leri genetik benzerlik, kapsam (coverage) ve diğer özelliklerine göre ayırıp sınıflandırarak karışık örnekten tek tek mikrobiyal genomların (MAG: metagenome-assembled genome) yeniden oluşturulmasına yardımcı olur.\nSunum kaynağı: Introduction to Microbiome Analysis (GTN) — Yazarlar: Paul Zierep, Bérénice Batut, Saskia Hiltemann. İçerik CC BY 4.0 lisansı ile paylaşılmıştır."
   },
   {
-    "objectID": "ders10.html#çalışma",
-    "href": "ders10.html#çalışma",
-    "title": "Metagenomik",
-    "section": "Çalışma",
-    "text": "Çalışma\n\nkaynak\nVeri seti Schloss laboratuvarının çalışmasından gelmektedir: sütten kesilen farelerden 365 gün boyunca her gün dışkı örneği toplanmış ve 16S rRNA geninin V4 bölgesi Illumina MiSeq ile (2x250 bp) dizilenmiştir. Araştırmacılar, sütten kesildikten sonraki ilk 10 gündeki hızlı kilo artışının mikrobiyomun kararlılığını, 140-150. günlerdeki mikrobiyoma kıyasla etkileyip etkilemediğini merak etmişlerdir. Uygulamada tek bir farenin 20 farklı zaman noktasındaki örnekleri (10 erken, 10 geç) kullanılmaktadır.\nBu veri seti klasik mothur MiSeq SOP uygulamasında da kullanılan veri setidir. mothur OTU tabanlı geleneksel bir yaklaşımdır; günümüzde amplikon analizlerinde ağırlıklı olarak ASV tabanlı DADA2 ve QIIME 2 kullanılmaktadır."
-  },
-  {
-    "objectID": "ders10.html#dada2-analiz-adımları",
-    "href": "ders10.html#dada2-analiz-adımları",
-    "title": "Metagenomik",
-    "section": "DADA2 analiz adımları",
-    "text": "DADA2 analiz adımları\nDADA2’nin çıktısı bir ASV tablosudur: sütunlar örnekleri, satırlar ASV’leri gösterir ve her hücre o ASV’nin o örnekte kaç kez gözlendiğini belirtir. Bu tablo geleneksel OTU tablosuna benzer, ancak OTU1, OTU2 gibi soyut birimler yerine “gerçek” dizi varyantlarının dizilerini içerir. DADA2, amplikon dizileme sırasında oluşan hataları modelleyen bir algoritma kullanır ve bu hata modeli sayesinde örneğin gerçek kompozisyonunu tahmin eder. Yayınlanan karşılaştırmalara göre DADA2, OTU yöntemlerinin kaçırdığı gerçek biyolojik varyasyonu yakalarken daha az sahte (spurious) dizi üretir.\nAnaliz akışı:\n\nOkumaların hazırlanması\n\nOkuma kalite profillerinin incelenmesi\nFiltreleme ve kırpma\nHata oranlarının öğrenilmesi (hata modeli)\nÖrnek kompozisyonunun çıkarımı (denoising)\nİleri/geri okumaların birleştirilmesi\n\nDizi tablosunun oluşturulması\n\nDizi (ASV) tablosu\nKimeraların uzaklaştırılması\n\nTaksonomi ataması (SILVA veritabanı, naive Bayes sınıflandırıcı)\nphyloseq ile ASV’lerin incelenmesi (çeşitlilik, ordinasyon, bolluk grafikleri)"
-  },
-  {
-    "objectID": "ders10.html#sonuçlar",
-    "href": "ders10.html#sonuçlar",
-    "title": "Metagenomik",
-    "section": "Sonuçlar",
-    "text": "Sonuçlar\n\nOkuma kalitesi\n\n\n\nİleri okumaların kalite profilleri (X ekseni: okuma uzunluğu, Y ekseni: kalite skoru)\n\n\n\n\n\nGeri okumaların kalite profilleri\n\n\nGeri (reverse) okumaların kalitesi okumanın sonuna doğru belirgin şekilde düşmektedir. Bu nedenle ileri okumalar 240, geri okumalar 160 bazda kırpılmıştır.\n\n\n\nKırpma ve filtrelemeden sonra geri okumaların kalite profilleri\n\n\n\n\nHata modeli\n\n\n\nİleri okumalar için her olası baz dönüşümünün kalite skoruna bağlı hata oranları\n\n\nDADA2 her veri seti için ayrı bir hata modeli öğrenir. Grafikte noktalar gözlenen hata oranlarını, siyah çizgi ise tahmin edilen hata oranlarını gösterir. Beklendiği gibi kalite skoru arttıkça hata oranı düşmektedir. ASV’lerin dizileme hatalarından ayırt edilebilmesi bu modele dayanır.\n\n\nAlfa çeşitliliği\n\n\n\nα çeşitliliğinin açıklaması\n\n\n\n\n\nShannon ve Simpson indekslerine göre α çeşitliliği (X ekseni: gün, renk: erken/geç)\n\n\n\n\nOrdinasyon (beta çeşitliliği)\n\n\n\nNMDS ordinasyon grafiği; kırmızı noktalar erken, mavi noktalar geç örnekler\n\n\nOrdinasyon grafiğinde erken ve geç örnekler birbirinden ayrışmaktadır. Yani farenin bağırsak mikrobiyomu sütten kesildikten hemen sonraki dönemde, 140-150. günlerdekinden farklıdır. Bu sonuç çalışmanın temel sorusuna verilen cevaptır.\n\n\nAile düzeyinde bolluk\n\n\n\nAile düzeyinde yığılmış bolluk grafiği (500’den fazla okuması olan taksonlar)\n\n\nHer çubuk bir örneği, renkler ise bakteri ailelerini gösterir. Okunabilirlik için yalnızca 500’den fazla okuma sayısına sahip taksonlar gösterilmiştir."
-  },
-  {
     "objectID": "mimo2.6pro.html",
     "href": "mimo2.6pro.html",
     "title": "MBG4421 — Lecture Engagement Redesign",
