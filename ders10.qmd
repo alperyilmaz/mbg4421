@@ -7,21 +7,463 @@ format: html
 typora-copy-images-to: images
 ---
 
-## Metagenom analizi
+## Kaynaklar
 
-Bu çalışma "[16S Microbial Analysis with mothur (short)](https://training.galaxyproject.org/training-material/topics/microbiome/tutorials/mothur-miseq-sop-short/tutorial.html)" başlıklı materyalden alınmıştır. Normalde bu çalışma adımları uzun zaman aldığından, biz **kısaltılmış** versiyonunu inceleyeceğiz. Dilerseniz uzun hali de [bu linkte](https://training.galaxyproject.org/training-material/topics/microbiome/tutorials/mothur-miseq-sop/tutorial.html) mevcut.
+Bu dersin içeriği Galaxy Training Network (GTN) materyallerinden derlenmiştir:
 
-## Ribosome ve 16S rRNA
+- Sunum: [Introduction to Microbiome Analysis](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/introduction/slides.html#1)
+- Uygulama (shotgun): [Taxonomic Profiling and Visualization of Metagenomic Data](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/taxonomic-profiling/tutorial.html)
+- Uygulama (amplikon): [Building an amplicon sequence variant (ASV) table from 16S data using DADA2](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/tutorial.html)
 
-![](images/16S_gene_1734416506.png)
+Derste ilk olarak sunumun içeriğini inceleyeceğiz, ardından amplikon (16S) analizinin sonuçlarına göz atacağız ve son olarak shotgun metagenomik verisi ile taksonomik profilleme uygulamasını Galaxy'de yapacağız.
 
+# Mikrobiyom Analizine Giriş
 
-![](images/16S_variableregions_1734416584.jpg)
+## Mikrobiyom analizi
+
+Mikrobiyom analizi, belirli bir ortamda (insan vücudu, toprak, su veya başka herhangi bir habitat) bulunan mikroorganizma topluluğunun incelenmesidir. Amaç, bu mikrobiyal toplulukların **kompozisyonunu**, **çeşitliliğini** ve **işlevlerini** anlamaktır.
+
+Bu bölümde şu konulara değineceğiz:
+
+- Mikrobiyom neden çalışılır?
+- İki farklı yaklaşım
+  - Amplikon dizileme
+  - Shotgun dizileme
+- Analiz akışları (pipeline)
+- Görselleştirme seçenekleri
+
+Mikrobiyomu çalışmak önemlidir çünkü sindirim, bağışıklık ve hastalıklara yatkınlık üzerinden insan sağlığında kritik rol oynar. Toprak ve bitki mikrobiyomları hakkındaki bilgiler tarım verimliliğinin ve çevresel sürdürülebilirliğin iyileştirilmesine katkı sağlar. Ayrıca mikrobiyom araştırmaları yeni tedavilerin, tanı yöntemlerinin ve biyoteknolojik uygulamaların geliştirilmesine yol açabilir. DNA tabanlı mikrobiyom analizi temel olarak iki tekniğe dayanır: **amplikon dizileme** ve **shotgun dizileme**. Her iki yöntem de dizi verisinin işlenmesi ve yorumlanması için gelişmiş analiz akışları gerektirir.
+
+## Mikrobiyom neden çalışılır?
+
+### Sağlık araştırmaları
+
+- İnsan vücudu mikroorganizmalarla doludur
+- Deri, bağırsak, ağız boşluğu, burun boşluğu, gözler, ...
+- Sağlığı, ilaç etkinliğini vb. etkiler
+
+![İnsan vücudunun farklı bölgelerindeki bakteri dağılımları](https://galaxyproject.github.io/training-material/topics/microbiome/images/human_microbiome.png)
+
+Mikrobiyom bazen **ikinci genomumuz** olarak adlandırılır:
+
+- Bizim hücrelerimizden ~10 kat daha fazla hücre
+- Bizim genlerimizden ~100 kat daha fazla gen
+- Binlerce farklı tür
+
+"İkinci genom" terimi, insan vücudunun içinde ve üzerinde bulunan, insan genlerinden yaklaşık 100'e 1 oranında daha fazla olan mikrobiyal genlerin tümünü ifade eder. Bu mikrobiyal genetik materyal sindirim, bağışıklık ve hatta ruh sağlığı gibi birçok fizyolojik süreçte önemli rol oynar ve genel genetik yapımızın ve sağlığımızın ayrılmaz bir parçasıdır.
+
+### Çevre çalışmaları
+
+- Topraktaki mikroplar bitkileri ve hayvanları etkiler
+- Tarımın iyileştirilmesi
+
+![Rizodepozisyon: ağaç güneş ışığı ve CO~2~'yi bağlanmış karbona dönüştürür ve bu karbon toprak mikroplarına besin olur](https://galaxyproject.github.io/training-material/topics/microbiome/images/environmentalstudies.png)
+
+Çevre çalışmalarında mikrobiyom; toprak, su ve bitkiler gibi farklı ortamlarda yaşayan çeşitli mikroorganizma topluluklarını ifade eder. Bu topluluklar besin döngüsü, toprak verimliliği, kirleticilerin parçalanması ve bitki sağlığı gibi ekosistem işlevleri için kritiktir; dolayısıyla çevresel dengenin ve sürdürülebilirliğin korunmasında hayati rol oynarlar.
+
+## Mikrobiyom analizi türleri
+
+![Yaygın omik analiz türleri için deneysel iş akışları](https://galaxyproject.github.io/training-material/topics/microbiome/images/Experimental-workflows-for-mainstream-omics-analysis-types-Arrow-colours-indicate-omics.png)
+
+[kaynak: 10.1039/D3MO00089C](https://doi.org/10.1039/D3MO00089C)
+
+Meta-omik, mikrobiyal toplulukların farklı yönlerini bütünleşik biçimde inceleyen, yüksek verimli teknikler bütünüdür:
+
+- **Metagenomik**: Mikrobiyal topluluktaki tüm genetik materyalin dizilenmesi; mikroorganizmaların çeşitliliği, kompozisyonu ve potansiyel işlevleri hakkında bilgi verir.
+- **Metatranskriptomik**: RNA transkriptlerini inceleyerek gen ifadesini ve mikropların çevresel değişikliklere verdiği yanıtları değerlendirir.
+- **Metametabolomik**: Mikrobiyal metabolizma sonucu üretilen küçük molekülleri analiz ederek metabolik aktiviteleri ve etkileşimleri anlamaya çalışır.
+- **Metaproteomik**: Mikrobiyal proteinleri inceleyerek bunların rollerini, ifade düzeylerini ve etkileşimlerini ortaya koyar.
+- **Amplikon dizileme**: Daha hedefli bir yaklaşımdır; mikrobiyal çeşitliliği ve bolluğu belirlemek için belirli genetik bölgeler dizilenir.
+
+## Shotgun vs. Amplikon
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![Shotgun dizileme yaklaşımını gösteren yapboz](https://galaxyproject.github.io/training-material/topics/microbiome/images/puzzles-shotgun.png)
+
+**Shotgun dizileme**
+
+- Tüm DNA dizilenir
+- Daha fazla bilgi
+- Daha yüksek karmaşıklık
+- Daha yüksek maliyet
+:::
+
+::: {.column width="50%"}
+![Amplikon dizileme yaklaşımını gösteren yapboz](https://galaxyproject.github.io/training-material/topics/microbiome/images/puzzles-amplicon.png)
+
+**Amplikon dizileme**
+
+- Sadece belirli bir gen dizilenir
+- İşlevsel bilgi yok
+- Analizi daha az karmaşık
+- Daha ucuz
+:::
+
+::::
+
+Shotgun dizileme örnekteki tüm genetik materyali analiz eder; mikrobiyal topluluğun yapısı ve işlevi hakkında kapsamlı ve ayrıntılı bilgi sağlar, ancak karmaşık ve pahalıdır. Amplikon dizileme ise 16S rRNA geni gibi mikrobiyal DNA'nın belirli bölgelerini hedefler; mikrobiyal toplulukların profilini çıkarmak için uygun maliyetli ve daha basit bir yöntemdir, fakat ayrıntılı işlevsel bilgi vermez ve amplifikasyon yanlılığına (bias) açıktır. Shotgun dizileme ayrıntılı metabolik ve işlevsel çalışmalar için idealken, amplikon dizileme mikrobiyal kompozisyon ve çeşitliliğin belirlenmesi için uygundur.
+
+## Amplikon dizileme
+
+- Hedefli yaklaşım: ör. 16S (bakteriler), 18S (ökaryotlar), ITS (mantarlar)
+- Belirli bir taksonomik grubun geni amplifiye edilir, yani konak (host) veya çevre DNA'sı dizilenmez
+
+![E. coli ribozomu ve 16S rRNA yapısı](images/16S_gene_1734416506.png)
+
+[kaynak](https://galaxyproject.github.io/training-material/topics/microbiome/images/16S_gene.png)
+
+Amplikon dizileme, mikrobiyal toplulukları tanımlamak ve analiz etmek için belirli genetik bölgelerin dizilenmesine odaklanan hedefli bir yaklaşımdır. Bakteriler için genellikle 16S rRNA geni, ökaryotlar için 18S rRNA geni, mantarlar için ise ITS bölgesi hedeflenir. Bu genetik işaretleyicilerin amplifiye edilip dizilenmesi, mikrobiyal kompozisyon ve çeşitliliğin verimli ve uygun maliyetli şekilde belirlenmesini sağlar.
+
+### 16S rRNA geni
+
+- Yüksek oranda korunmuş bir gen: tüm bakterilerde kolayca hedeflenebilir
+- Değişken (variable, V) bölgeler içerir: cinsler (genus) arasında ayrım yapılabilir
+
+![16S rRNA genindeki değişken bölgeler (V1-V9)](images/16S_variableregions_1734416584.jpg)
 
 [kaynak](https://training.galaxyproject.org/training-material/topics/microbiome/images/16S_variableregions.jpg)
+
+16S rRNA geni hem korunmuş hem de değişken bölgelerden oluşur. Korunmuş bölgeler farklı bakteri türleri arasında oldukça benzerdir ve dizileme için kullanılan primerlere bağlanma noktaları sağlar. Değişken (V) bölgeler ise daha çeşitlidir ve türlere özgüdür; bu sayede örnekteki bakteriler birbirinden ayırt edilip tanımlanabilir. Bu V bölgelerinin dizilenmesi, bakteri topluluğunun profilinin çıkarılmasını ve kompozisyonunun anlaşılmasını sağlar.
+
+> **Tartışma (bonus):** Bir 16S taramasında neden mitokondri ve kloroplast dizileri de çıkar?
+
+<!-- İpucu: endosimbiyotik köken; mitokondri ve kloroplastların kendi bakteri tipi 16S rRNA genleri vardır ve primerler onları da amplifiye eder. -->
+
+
+
+### Avantajlar ve dezavantajlar
+
+- Avantajlar
+  - Oturmuş (well-established) bir yöntem
+  - Ucuz (örnek başına ~50-100 $)
+- Dezavantajlar
+  - V bölgesi seçimi sonuçları etkileyebilir (bias)
+  - Çok iyi korunmuş bir gene dayandığı için tür ve suş (strain) düzeyinde ayrım yapmak zordur
+
+Amplikon dizileme uygun maliyetli ve diğer yöntemlere göre daha basittir; belirli genetik bölgelere odaklandığı için rutin çalışmalarda kolayca uygulanabilir ve analizi görece kolaydır. Ancak yalnızca hedeflenen bölge hakkında bilgi verdiği için bazı mikrobiyal çeşitliliği ve işlevsel bilgiyi kaçırabilir. Ayrıca amplifikasyon yanlılığı oluşturabilir ve yakın akraba türleri veya suşları etkili şekilde ayırt edemeyebilir.
+
+## Shotgun metagenomik
+
+- Amaç "tüm" metagenomu dizilemektir
+
+- Avantajlar:
+  - Amplikon primer setinden kaynaklanan yanlılık yoktur
+  - Amplikonun korunmuşluk derecesiyle sınırlı değildir
+  - İşlevsel bilgi de sağlayabilir
+
+- Dezavantajlar:
+  - Çevresel kontaminasyon (konak DNA'sı dahil)
+  - Daha pahalı (örnek başına 1000 $ ve üzeri)
+  - Karmaşık veri analizi
+    - Yüksek performanslı hesaplama, yüksek bellek ve işlem kapasitesi gerektirir
+
+Shotgun metagenomik, belirli bölgelere odaklanmak yerine örnekteki tüm genetik materyali dizileyerek mikrobiyal toplulukları analiz eden kapsamlı bir yaklaşımdır. Bu teknikte örnekteki tüm DNA parçalanır, parçalar dizilenir ve ardından hesaplamalı araçlarla birleştirilip (assembly) analiz edilir. Bakteriler, arkeler, virüsler ve ökaryotlar dahil olmak üzere tüm mikroorganizmaların genetik yapısını yakalayarak mikrobiyal toplulukların çeşitliliği, kompozisyonu ve işlevsel potansiyeli hakkında ayrıntılı bilgi sağlar. Hedefli dizileme yaklaşımlarına göre daha karmaşık ve maliyetlidir. Ayrıca konak DNA'sı kontaminasyonu verinin yorumlanmasını zorlaştırabilir.
+
+> **Tartışma 1 — Shotgun'a neden para verelim?** 16S çok daha ucuzsa, shotgun bize 16S'in veremeyeceği neyi sağlar?
+
+<!-- İpucu: işlevsel bilgi, virüsler ve mantarlar, suş düzeyinde çözünürlük. -->
+
+## Uçtan uca süreç
+
+![Örnek alma (burun) → DNA izolasyonu → amplifikasyon → yeni nesil dizileme → biyoinformatik](https://galaxyproject.github.io/training-material/topics/microbiome/images/16S_end-to-end.png)
+
+**Bu süreçteki her adım sonuçları ciddi şekilde etkileyebilir.**
+
+- **Örnek alma** yöntemleri yanlılık veya kontaminasyona yol açarak mikrobiyal temsiliyetin doğruluğunu etkileyebilir.
+- **DNA izolasyonu** sırasında protokollerdeki veya verimlilikteki farklılıklar elde edilen genetik materyalin miktarını ve kalitesini değiştirebilir.
+- **Dizileme** teknolojileri ve bunlara bağlı hatalar veriye gürültü ekleyebilir veya boşluklara neden olabilir.
+- **Veri işleme** (assembly ve anotasyon dahil) hesaplamalı araçlara ve veritabanlarına dayanır; bunlar mikrobiyal çeşitlilik ve işlevlerin yorumlanmasını etkileyebilir.
+- Son olarak sonuçların bütünleştirilmesi ve analizi, kullanılan algoritmalar ve referans veritabanlarının kalitesinden etkilenir.
+
+Güvenilir ve tekrarlanabilir sonuçlar için bu adımların her biri dikkatle kontrol edilmeli ve standartlaştırılmalıdır.
+
+## Biyoinformatik
+
+![NGS verisi içinde boğulan adam karikatürü](https://galaxyproject.github.io/training-material/topics/microbiome/images/so_much_data.png)
+
+```
+Roche 454 GS:    ~ 100.000 okuma
+Illumina MiSeq:  ~ 25.000.000 okuma
+Shotgun:         ~ ? okuma
+```
+
+Metagenomikte "NGS verisinde boğulmak", yeni nesil dizileme teknolojilerinin ürettiği muazzam veri hacmini ifade eder. NGS, karmaşık mikrobiyal topluluklardan tek bir deneyde çok büyük miktarda okuma üretebilir; bu da verinin yönetilmesi, işlenmesi ve yorumlanmasında zorluklar doğurur. Bu büyük veriyi düzenlemek ciddi hesaplama kaynakları gerektirir; analiz ise kalite kontrol, okumaların birleştirilmesi, taksonomik sınıflandırma ve işlevsel anotasyon gibi adımları içerir. Bu kadar kapsamlı veriden anlamlı biyolojik sonuçlar çıkarmak, gürültü ve hataları yönetebilecek ve bulguların güvenilir ve tekrarlanabilir olmasını sağlayabilecek ileri düzey biyoinformatik uzmanlığı gerektirir.
+
+## Analiz akışları
+
+![Amplikon ve shotgun analiz akışlarının karşılaştırması. Amplikon akışı topluluk yapısının görselleştirilmesine, shotgun akışı ise topluluk yapısına ek olarak işlevsel anotasyona ulaşır.](https://galaxyproject.github.io/training-material/topics/microbiome/images/metagenomics_pipeline.png)
+
+Amplikon analizinin iki çeşidi vardır:
+
+- **OTU**: operasyonel taksonomik birim (operational taxonomic unit)
+- **ASV**: amplikon dizi varyantı (amplicon sequence variant)
+
+Amplikon dizileme (ör. bakteriler için 16S rRNA geni) daha ucuz ve basit bir analiz akışına sahiptir ve mikrobiyal topluluk kompozisyonu hakkında bilgi verir; ancak daha geniş çeşitliliği ve işlevsel ayrıntıları kaçırabilir. Shotgun metagenomik ise tüm genetik materyali dizileyerek mikrobiyal çeşitlilik ve işlevsel potansiyel hakkında kapsamlı bir görünüm sunar, fakat daha karmaşık ve pahalı bir analiz gerektirir.
+
+OTU'lar dizileri benzerliklerine göre gruplar; bu yaklaşım daha ince taksonomik farkları gizleyebilir ve geleneksel amplikon analiz akışlarında (ör. mothur) kullanılır. ASV'ler ise dizileri gruplamadan, birebir dizi olarak temsil eder; daha yüksek çözünürlük ve daha doğru taksonomik tanımlama sağlar ve modern amplikon analiz akışlarında (ör. DADA2, QIIME 2) giderek daha fazla tercih edilmektedir.
+
+## Ön işleme (pre-processing)
+
+![İyi, orta ve kötü kalite bölgeleri işaretlenmiş FastQC grafiği](https://galaxyproject.github.io/training-material/topics/microbiome/images/preprocessing.png)
+
+- Veriyi filtrelemenin ve kırpmanın (trimming) birçok yolu vardır
+- Kalite ile korunan bilgi miktarı arasında bir denge (trade-off) söz konusudur
+
+Metagenomikte ön işleme; kalite kontrol, düşük kaliteli dizilerin kırpılması, kontaminantların uzaklaştırılması ve gereksiz ya da hatalı verinin filtrelenmesi gibi adımlarla ham dizileme verisini analize hazırlama sürecidir. Bu aşama, sonraki analizlerde kullanılacak verinin doğru ve güvenilir olması için kritiktir.
+
+Bir yandan sıkı kalite kontrol hataları ve kontaminantları uzaklaştırarak verinin doğruluğunu artırır, ancak özellikle düşük bollukta bulunan veya iyi dizilenmemiş organizmalara ait faydalı bilgilerin kaybına yol açabilir. Öte yandan daha fazla veri tutmak, düşük kaliteli dizileri veya gürültüyü de analize dahil ederek yorumlamayı zorlaştırabilir. Bu dengeyi kurmak için ön işleme adımları, hataları en aza indirirken anlamlı analiz için yeterli kapsamı (coverage) koruyacak şekilde optimize edilmelidir.
+
+## OTU kümeleme / Gürültü giderme (denoising)
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**OTU kümeleme:**
+
+- Cins (genus) düzeyinde ayrım için %97 dizi benzerliğine göre kümeleme
+- OTU'lar veri setine bağlıdır: farklı veri setleri karşılaştırılamaz
+
+![Yaprakları etrafında %97 benzerlik eşiğiyle oluşturulmuş OTU kümeleri gösteren ağaç](https://galaxyproject.github.io/training-material/topics/microbiome/images/otu.png)
+:::
+
+::: {.column width="50%"}
+**ASV gürültü giderme:**
+
+- Gerçek dizi varyasyonlarını dizileme hatalarından ayırt eder
+- Bir hata modeline ve hata içeren dizilerin tekrar tekrar gözlenme olasılığının düşük olduğu varsayımına dayanır
+
+![Hiyerarşik kümeleme gösterilen DNA dizileri](https://galaxyproject.github.io/training-material/topics/microbiome/images/clustering.png)
+:::
+
+::::
+
+OTU kümeleme, benzer okumaları önceden belirlenmiş bir benzerlik eşiğine göre operasyonel taksonomik birimler halinde gruplar. Bu veriyi sadeleştirir, ancak yakın akraba türleri bir araya toplayarak daha ince taksonomik farkları gizleyebilir ve çözünürlüğü düşürebilir. ASV gürültü giderme ise dizileri gruplamadan birebir dizi varyantlarını belirler ve korur; benzersiz dizileri ayırt ederek ve hataları azaltarak daha yüksek çözünürlük ve daha kesin taksonomik tanımlama sağlar. Bununla birlikte daha gelişmiş algoritmalar ve hesaplama kaynakları gerektirir.
+
+## Kimera uzaklaştırma
+
+- PCR sırasında birden fazla dizi birleşerek hibrit bir dizi oluşturabilir
+- Daha doğru sonuçlar için bu diziler veriden çıkarılmalıdır
+
+![Yarım kalan uzama yanlış bağlanmaya (mispriming) yol açar, bu da yanlış diziyle uzatılır ve sonuçta kimera oluşur](https://galaxyproject.github.io/training-material/topics/microbiome/images/chimeras.png)
+
+Kimera uzaklaştırma, mikrobiyom veri işlemede kritik bir adımdır. Kimeralar, PCR amplifikasyonu sırasında iki veya daha fazla farklı dizinin hatalı şekilde birleşmesiyle ortaya çıkan yapay DNA dizileridir. Bu diziler gerçek biyolojik varlıkları yansıtmadığı için mikrobiyal topluluğun temsilini bozabilir. Taksonomik sınıflandırma ve çeşitlilik değerlendirmesi gibi sonraki analizlerde doğru ve güvenilir sonuçlar için kimeraların uzaklaştırılması şarttır.
+
+> **Tartışma (bonus):** Kimeralar amplikon verisinde neden RNA-seq'e kıyasla çok daha önemli bir sorundur?
+
+<!-- İpucu: amplikon verisinde her dizi potansiyel olarak yeni bir takson/ASV demektir; kimera sahte bir "yeni tür" gibi görünür. Ayrıca yüksek döngülü PCR ve birbirine çok benzeyen şablonlar kimera oluşumunu artırır. RNA-seq'te okumalar bilinen bir referansa hizalanır, kimeralar çoğunlukla hizalanmaz ve göz ardı edilir. -->
+
+## İşaretleyici (marker) veritabanında arama ve taksonomi ataması
+
+- Referans veritabanlarıyla homoloji
+  - Amplikon
+
+    ![Greengenes (Berkeley, 2013, 200 bin kayıt) ve SILVA (Max Planck, 2015, 172 bin kayıt) veritabanları](https://galaxyproject.github.io/training-material/topics/microbiome/images/silva-greengenes.png)
+
+  - Shotgun: MetaPhlAn veritabanı
+    - ~1 milyon klada özgü (clade-specific) işaretleyici gen
+    - ~17.000 referans genom (bakteri, arke, virüs ve ökaryot)
+    - (Not: güncel sürüm MetaPhlAn 4, ~5,1 milyon işaretleyici gen ve ~27.000 tür düzeyinde genom kutusu içerir)
+
+- Doğruluk, kullanılan veritabanının kalitesine ve eksiksizliğine bağlıdır
+- Veritabanları kaçınılmaz olarak eksiktir
+
+Mikrobiyom çalışmalarında işaretleyici veritabanında arama, dizileme verisinin bir referans veritabanıyla karşılaştırılarak mikrobiyal dizilerin tanımlanması anlamına gelir. Örneğin amplikon dizilemede diziler, rRNA gen dizilerini içeren SILVA veritabanıyla karşılaştırılarak mikroorganizmalar bilinen genetik işaretleyicilere göre sınıflandırılabilir. Shotgun metagenomikte ise çeşitli mikroorganizmalara özgü işaretleyici genler içeren MetaPhlAn veritabanı kullanılabilir; bu sayede kesin taksonomi ataması ve mikrobiyal topluluğun ayrıntılı profili elde edilir.
+
+> **Tartışma 5 — Görünmez organizma:** Veritabanında hiç referansı olmayan bir türe ne olur?
+
+<!-- İpucu: her yöntem farklı şekilde başarısız olur. MetaPhlAn onu hiç görmez (kaçırır), Kraken yanlış etiketler (en yakın akrabaya veya üst taksona atar), 16S ise cins düzeyinde kalabilir. -->
+
+## İşlevsel veritabanında arama
+
+- Gen ailelerini tanımlamak için veritabanları
+  - UniRef50
+  - UniRef90
+- Diğer işlevsel kategorilere gruplama
+  - MetaCyc reaksiyonları
+  - KEGG ortolog grupları (KO)
+  - Pfam domainleri
+  - 4. düzey enzim komisyonu (EC) kategorileri
+  - EggNOG (COG'lar dahil)
+  - Gen Ontolojisi (GO)
+  - Bilgilendirici (informative) GO
+- Metabolik yolak (pathway) rekonstrüksiyonu
+
+İşlevsel analiz için UniRef50 ve UniRef90 gibi veritabanları kullanılabilir; bu veritabanları dizileri temsili kümeler halinde gruplayarak proteinlerin ve işlevlerinin tanımlanmasına yardımcı olur. MetaCyc reaksiyonları, metabolik yolaklar ve enzimatik reaksiyonlar hakkında ayrıntılı bilgi sağlayarak mikrobiyomun metabolik kapasitesinin belirlenmesine olanak tanır. EggNOG, ortolog grup anotasyonları sunarak gen işlevlerinin ve evrimsel ilişkilerin tahmin edilmesine yardımcı olur. Bu işlevsel veritabanları, taksonomik veriyi tamamlayarak mikrobiyal topluluğun biyolojik rolleri ve potansiyel aktiviteleri hakkında daha derin bilgi sağlar.
+
+> **Tartışma 6 — Gen mi, aktivite mi?** Örnekte bir kinaz geni bulduk. Bu kinaz gerçekten aktif mi?
+
+<!-- İpucu: metagenomik sadece potansiyeli (gen varlığını) gösterir; aktivite için metatranskriptomik (ifade) veya metaproteomik gerekir. -->
+
+## Sonuçlar: OTU tablosu
+
+![Excel tablosu ekran görüntüsü](https://galaxyproject.github.io/training-material/topics/microbiome/images/otutable.png)
+
+Mikrobiyom çalışmalarının sonuçları genellikle OTU tablosu (veya ASV tablosu) gibi kapsamlı bir özet tabloda derlenir. Bu tabloda her satır bir OTU'yu, her sütun ise analiz edilen farklı bir örneği temsil eder. Hücrelerdeki değerler, her OTU'nun her örnekteki bolluğunu (genellikle okuma sayısı veya göreli frekans olarak) gösterir. Bu format, birden fazla örnekteki mikrobiyal topluluk kompozisyonuna ayrıntılı bir bakış sunar; araştırmacıların çeşitlilik ve bolluk desenlerini karşılaştırmasına, örnek grupları arasındaki farkları, mikrobiyal çeşitliliği ve çevresel ya da sağlıkla ilgili değişkenlerle olan korelasyonları istatistiksel olarak değerlendirmesine olanak tanır. Mikrobiyom çalışmalarının diğer türleri için benzer tablolar taksonomi tabloları, gen tabloları ve yolak tablolarıdır.
+
+> **Tartışma 4 — Antibiyotik bilmecesi:** Antibiyotik tedavisinden sonra *Bacteroides*'in oranı %30'dan %60'a çıkıyor. *Bacteroides* gerçekten çoğaldı mı?
+
+<!-- İpucu: kompozisyonel veri; göreli bolluk toplamı %100'e sabittir. Diğer bakteriler öldüyse Bacteroides'in mutlak miktarı değişmeden oranı artabilir. Mutlak bolluk için spike-in veya qPCR gerekir. -->
+
+## Sonuçlar: Görselleştirme
+
+Mikrobiyom verisinin görselleştirilmesi; karmaşık ve çok boyutlu veriyi yorumlanabilir ve erişilebilir formatlara dönüştürerek araştırmacıların mikrobiyal toplulukların kompozisyonunu ve çeşitliliğini hızlıca kavramasını sağlar.
+
+### Krona
+
+- Örnek taksonomisinin interaktif olarak incelenmesi
+
+![Krallıktan cins ve tür düzeyine kadar her taksonomik seviye için halkalar içeren halka (doughnut) grafiği](https://galaxyproject.github.io/training-material/topics/microbiome/images/krona_lacto.png)
+
+Krona, mikrobiyom verisini interaktif olarak incelemek için kullanılan bir görselleştirme aracıdır. Taksonomik sınıflandırma ve bolluk bilgisi içeren tablo, Krona ile uyumlu bir dosyaya dönüştürülür. Krona bu dosyadan, her katmanın farklı bir taksonomik seviyeyi (filum, sınıf, takım, aile, cins, tür) temsil ettiği interaktif, çok katmanlı bir pasta grafiği oluşturur. Kullanıcılar bir dilime tıklayarak alt taksonomik seviyelere inebilir; dilim büyüklükleri ilgili taksonun göreli bolluğunu gösterir. Bu sayede mikrobiyal topluluk yapısı sezgisel ve interaktif biçimde incelenebilir, örnekler arasındaki desenler ve farklar kolayca fark edilebilir.
+
+### Phinch
+
+- BIOM dosyası girdisi
+- Çeşitli görselleştirmeler
+- Çoklu örnek verisi
+
+![Birden fazla grafik türünü gösteren Phinch web sitesi ekran görüntüsü](https://galaxyproject.github.io/training-material/shared/images/phinch_overviewpage.png)
+
+Phinch, mikrobiyom verisini görselleştirmek için kullanılan bir diğer güçlü araçtır; karmaşık veri setlerinin incelenmesine yardımcı olan interaktif ve özelleştirilebilir grafikler sunar.
+
+## Diferansiyel analizler
+
+![MaAsLin2 örneği](https://galaxyproject.github.io/training-material/topics/microbiome/images/maaslin2.jpg)
+
+[kaynak](https://doi.org/10.1101/2021.01.20.427420)
+
+MaAsLin2 gibi araçlarla yapılan diferansiyel mikrobiyom analizi, farklı gruplar veya koşullar arasındaki mikrobiyal topluluk profillerini karşılaştırarak mikrobiyal bolluk veya çeşitlilikteki anlamlı farkları belirler. MaAsLin2, karmaşık ve çok boyutlu veriyi işlemek ve olası karıştırıcı (confounder) değişkenleri hesaba katmak için doğrusal modeller kullanır ve hangi mikropların farklı bollukta olduğuna dair güvenilir istatistiksel sonuçlar sunar. Bu analiz, mikrobiyal değişimlerin hastalık durumları veya çevresel değişiklikler gibi faktörlerle nasıl ilişkili olduğunu anlamaya ve potansiyel biyobelirteçleri ve işlevsel etkileri ortaya çıkarmaya yardımcı olur.
+
+## Çeşitlilik (diversity)
+
+![Çeşitlilik örneği](https://galaxyproject.github.io/training-material/topics/microbiome/images/diversity_differences.png)
+
+- **Alfa (α) çeşitliliği**, tek bir örnek içindeki çeşitliliği ölçer; tür sayısını ve bunların göreli bolluklarını yansıtır.
+- **Beta (β) çeşitliliği**, örnekler arasındaki mikrobiyal toplulukları karşılaştırır; tür kompozisyonu ve bolluğundaki farklılıkları ortaya koyar.
+
+Bu iki ölçüt birlikte hem toplulukların kendi içindeki çeşitliliği hem de farklı koşullar arasında nasıl değiştikleri hakkında bilgi verir.
+
+## Birleştirme (assembly)
+
+![Birleştirme örneği](https://galaxyproject.github.io/training-material/topics/microbiome/images/individual-assembly.png)
+
+Mikrobiyom assembly'si, mikroorganizmaların işlevsel potansiyelini ve çeşitliliğini anlamak amacıyla dizileme verisinden tam genomlarının yeniden oluşturulmasını kapsar.
+
+## Gruplama (binning)
+
+![Binning örneği](https://galaxyproject.github.io/training-material/topics/microbiome/images/binning.png)
+
+Dizileme verisinden contig'ler oluşturulduktan sonra binning; bu contig'leri genetik benzerlik, kapsam (coverage) ve diğer özelliklerine göre ayırıp sınıflandırarak karışık örnekten tek tek mikrobiyal genomların (MAG: metagenome-assembled genome) yeniden oluşturulmasına yardımcı olur.
+
+[Sunum kaynağı: Introduction to Microbiome Analysis (GTN)](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/introduction/slides.html#1) — Yazarlar: Paul Zierep, Bérénice Batut, Saskia Hiltemann. İçerik [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) lisansı ile paylaşılmıştır.
+
+# Amplikon analizi (16S, DADA2)
+
+Bu bölümdeki sonuçlar "[Building an amplicon sequence variant (ASV) table from 16S data using DADA2](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/tutorial.html)" başlıklı materyalden alınmıştır. Uygulamanın adım sayısı fazla olduğundan derste sadece sonuçlarını inceleyeceğiz. Uygulama sayfasında tüm adımları tek seferde çalıştıran bir Galaxy iş akışı (workflow) da mevcuttur.
 
 ## Çalışma
 
 ![](images/experiment_setup_1734416647.png)
 
 [kaynak](https://training.galaxyproject.org/training-material/topics/microbiome/tutorials/mothur-miseq-sop-short/tutorial.html#understanding-our-input-data)
+
+Veri seti Schloss laboratuvarının çalışmasından gelmektedir: sütten kesilen farelerden 365 gün boyunca her gün dışkı örneği toplanmış ve 16S rRNA geninin V4 bölgesi Illumina MiSeq ile (2x250 bp) dizilenmiştir. Araştırmacılar, sütten kesildikten sonraki ilk 10 gündeki hızlı kilo artışının mikrobiyomun kararlılığını, 140-150. günlerdeki mikrobiyoma kıyasla etkileyip etkilemediğini merak etmişlerdir. Uygulamada tek bir farenin 20 farklı zaman noktasındaki örnekleri (10 erken, 10 geç) kullanılmaktadır.
+
+Bu veri seti klasik **mothur MiSeq SOP** uygulamasında da kullanılan veri setidir. mothur OTU tabanlı geleneksel bir yaklaşımdır; günümüzde amplikon analizlerinde ağırlıklı olarak ASV tabanlı **DADA2** ve **QIIME 2** kullanılmaktadır.
+
+## DADA2 analiz adımları
+
+DADA2'nin çıktısı bir **ASV tablosudur**: sütunlar örnekleri, satırlar ASV'leri gösterir ve her hücre o ASV'nin o örnekte kaç kez gözlendiğini belirtir. Bu tablo geleneksel OTU tablosuna benzer, ancak OTU1, OTU2 gibi soyut birimler yerine "gerçek" dizi varyantlarının dizilerini içerir. DADA2, amplikon dizileme sırasında oluşan hataları modelleyen bir algoritma kullanır ve bu hata modeli sayesinde örneğin gerçek kompozisyonunu tahmin eder. Yayınlanan karşılaştırmalara göre DADA2, OTU yöntemlerinin kaçırdığı gerçek biyolojik varyasyonu yakalarken daha az sahte (spurious) dizi üretir.
+
+Analiz akışı:
+
+1. Okumaların hazırlanması
+   1. Okuma kalite profillerinin incelenmesi
+   2. Filtreleme ve kırpma
+   3. Hata oranlarının öğrenilmesi (hata modeli)
+   4. Örnek kompozisyonunun çıkarımı (denoising)
+   5. İleri/geri okumaların birleştirilmesi
+2. Dizi tablosunun oluşturulması
+   1. Dizi (ASV) tablosu
+   2. Kimeraların uzaklaştırılması
+3. Taksonomi ataması (SILVA veritabanı, naive Bayes sınıflandırıcı)
+4. phyloseq ile ASV'lerin incelenmesi (çeşitlilik, ordinasyon, bolluk grafikleri)
+
+## Sonuçlar
+
+### Okuma kalitesi
+
+![İleri okumaların kalite profilleri (X ekseni: okuma uzunluğu, Y ekseni: kalite skoru)](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_forward.png)
+
+![Geri okumaların kalite profilleri](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_reverse.png)
+
+Geri (reverse) okumaların kalitesi okumanın sonuna doğru belirgin şekilde düşmektedir. Bu nedenle ileri okumalar 240, geri okumalar 160 bazda kırpılmıştır.
+
+![Kırpma ve filtrelemeden sonra geri okumaların kalite profilleri](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_reverse_after_filter_trim.png)
+
+### Hata modeli
+
+![İleri okumalar için her olası baz dönüşümünün kalite skoruna bağlı hata oranları](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/learnErrors_forward.png)
+
+DADA2 her veri seti için ayrı bir hata modeli öğrenir. Grafikte noktalar gözlenen hata oranlarını, siyah çizgi ise tahmin edilen hata oranlarını gösterir. Beklendiği gibi kalite skoru arttıkça hata oranı düşmektedir. ASV'lerin dizileme hatalarından ayırt edilebilmesi bu modele dayanır.
+
+### Alfa çeşitliliği
+
+![α çeşitliliğinin açıklaması](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/alphadiversity_metrics.png)
+
+![Shannon ve Simpson indekslerine göre α çeşitliliği (X ekseni: gün, renk: erken/geç)](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/alpha_diversity.png)
+
+### Ordinasyon (beta çeşitliliği)
+
+![NMDS ordinasyon grafiği; kırmızı noktalar erken, mavi noktalar geç örnekler](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/ordination.png)
+
+Ordinasyon grafiğinde erken ve geç örnekler birbirinden ayrışmaktadır. Yani farenin bağırsak mikrobiyomu sütten kesildikten hemen sonraki dönemde, 140-150. günlerdekinden farklıdır. Bu sonuç çalışmanın temel sorusuna verilen cevaptır.
+
+### Aile düzeyinde bolluk
+
+![Aile düzeyinde yığılmış bolluk grafiği (500'den fazla okuması olan taksonlar)](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/barplot2.png)
+
+Her çubuk bir örneği, renkler ise bakteri ailelerini gösterir. Okunabilirlik için yalnızca 500'den fazla okuma sayısına sahip taksonlar gösterilmiştir.
+
+# Shotgun metagenomik: Taksonomik profilleme (uygulama)
+
+Uygulama: "[Taxonomic Profiling and Visualization of Metagenomic Data](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/taxonomic-profiling/tutorial.html)"
+
+Bu uygulamada Meksika'daki Cuatro Ciénegas bölgesinden alınan iki örneğin (JC1A ve JP4D) **shotgun** metagenomik verisi kullanılmaktadır. Aynı veri iki farklı taksonomik profilleme yaklaşımıyla analiz edilecektir:
+
+1. **k-mer tabanlı sınıflandırma: Kraken2 (+ Bracken)**
+   - Okumalar k uzunluğunda parçalara (k-mer) bölünür ve bilinen genomlardan oluşturulmuş bir veritabanında aranır. Her k-mer, onu içeren genomların en düşük ortak atasına (LCA) atanır.
+   - Çok hızlıdır ve hassasiyeti yüksektir, ancak yanlış pozitif oranı da yüksektir (uygulamada `confidence = 0.1` kullanılmasının sebebi budur).
+   - Bracken, Kraken2'nin okuma sayılarından tür düzeyinde daha doğru bolluk tahmini yapar.
+   - Sonuçlar Krona ve Pavian ile görselleştirilir.
+
+   > **Tartışma 3 — RNA-seq benzerliği:** "Büyük genomlar daha fazla okuma alır" sorunu, RNA-seq'teki hangi soruna benziyor? Bracken'ın yaptığı yeniden dağıtım RNA-seq'te neye benziyor?
+
+   <!-- İpucu: transkript uzunluğu, RPKM/TPM normalizasyonu. Bracken: çoklu hizalanan (multi-mapping) okumaların EM ile dağıtılması (Salmon gibi). -->
+
+2. **İşaretleyici gen tabanlı sınıflandırma: MetaPhlAn**
+   - Klada özgü işaretleyici genler kullanılır.
+   - Kesinliği (precision) yüksektir, ancak hassasiyeti daha düşüktür.
+   - Sonuçlar Krona ile görselleştirilir.
+
+![Kraken sınıflandırma algoritması](https://galaxyproject.github.io/training-material/topics/microbiome/faqs/images/kmers-kraken.jpg)
+
+Uygulamanın sonunda iki yöntemin sonuçlarını karşılaştırın. MetaPhlAn, Kraken2'ye göre çok daha az çeşitli bir topluluk bulmaktadır ve okuma sayısı daha az olan JC1A örneğinde hiçbir takson tanımlayamamaktadır. Hangi sonucun doğru olduğunu anlamak için içeriği bilinen bir **mock topluluk** veya benchmark veri seti gerekir.
+
+> **Tartışma 2 — Kraken mı, MetaPhlAn mı?** Kraken okumaların yaklaşık %80'ini sınıflandırıyor, MetaPhlAn ise okumaların sadece yaklaşık %5'ini kullanıyor. Hangisine daha çok güvenirsiniz, neden?
+
+<!-- İpucu: hassasiyet (sensitivity/recall) ile kesinlik (precision) arasındaki denge. Kraken çok okuma sınıflandırır ama yanlış pozitif üretir; MetaPhlAn sadece işaretleyici genlere düşen okumaları kullanır, az ama güvenilir sonuç verir. -->
+
+# Özet: Amplikon vs. Shotgun
+
+| | Amplikon (16S) | Shotgun metagenomik |
+|---|---|---|
+| Dizilenen | Tek bir işaretleyici gen bölgesi (ör. 16S V4) | Örnekteki tüm DNA |
+| Maliyet | Düşük (~50-100 $/örnek) | Yüksek (1000 $+/örnek) |
+| Taksonomik çözünürlük | Genellikle cins (genus) düzeyi | Tür, hatta suş düzeyi |
+| İşlevsel bilgi | Yok | Var (gen aileleri, yolaklar) |
+| Başlıca yanlılıklar | Primer/V bölgesi seçimi, 16S kopya sayısı farklılıkları, PCR | Konak DNA'sı, veritabanı eksikliği, genom büyüklüğü |
+| Tipik araçlar | DADA2, QIIME 2 (ASV); mothur (OTU) | Kraken2 + Bracken, MetaPhlAn; assembly ve binning |
+| Hesaplama gereksinimi | Düşük-orta | Yüksek |
