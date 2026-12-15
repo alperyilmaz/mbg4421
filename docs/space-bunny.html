@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>space-bunny – MBG4421 Biyoinformatik</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-076918ad3938a93c4b6b00e33e86c294.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">MBG4421 Biyoinformatik</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Ana Sayfa</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Hakkında</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notlar.html"> 
+<span class="menu-text">Notlar</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#mbg4421-ders-yeniden-tasarım-planı" id="toc-mbg4421-ders-yeniden-tasarım-planı" class="nav-link active" data-scroll-target="#mbg4421-ders-yeniden-tasarım-planı">MBG4421 — Ders Yeniden Tasarım Planı</a>
+  <ul class="collapse">
+  <li><a href="#diagnosis-your-own-numbers-first" id="toc-diagnosis-your-own-numbers-first" class="nav-link" data-scroll-target="#diagnosis-your-own-numbers-first">1. Diagnosis — your own numbers first</a></li>
+  <li><a href="#why-the-lecture-loses-them-four-causes-not-one" id="toc-why-the-lecture-loses-them-four-causes-not-one" class="nav-link" data-scroll-target="#why-the-lecture-loses-them-four-causes-not-one">2. Why the lecture loses them — four causes, not one</a></li>
+  <li><a href="#the-one-change-that-matters-most" id="toc-the-one-change-that-matters-most" class="nav-link" data-scroll-target="#the-one-change-that-matters-most">3. The one change that matters most</a></li>
+  <li><a href="#what-to-use-in-the-room" id="toc-what-to-use-in-the-room" class="nav-link" data-scroll-target="#what-to-use-in-the-room">4. What to use in the room</a>
+  <ul class="collapse">
+  <li><a href="#what-the-tool-is-for-and-is-not-for" id="toc-what-the-tool-is-for-and-is-not-for" class="nav-link" data-scroll-target="#what-the-tool-is-for-and-is-not-for">What the tool is for — and is not for</a></li>
+  </ul></li>
+  <li><a href="#a-90-minute-lecture-written-out" id="toc-a-90-minute-lecture-written-out" class="nav-link" data-scroll-target="#a-90-minute-lecture-written-out">5. A 90-minute lecture, written out</a></li>
+  <li><a href="#getting-them-to-study-at-home" id="toc-getting-them-to-study-at-home" class="nav-link" data-scroll-target="#getting-them-to-study-at-home">6. Getting them to study at home</a>
+  <ul class="collapse">
+  <li><a href="#your-actual-objection-answered" id="toc-your-actual-objection-answered" class="nav-link" data-scroll-target="#your-actual-objection-answered">Your actual objection, answered</a></li>
+  <li><a href="#three-fixes-to-the-at-home-material-cheapest-first" id="toc-three-fixes-to-the-at-home-material-cheapest-first" class="nav-link" data-scroll-target="#three-fixes-to-the-at-home-material-cheapest-first">Three fixes to the at-home material, cheapest first</a></li>
+  </ul></li>
+  <li><a href="#ai-agents-your-plan-is-sound-with-one-warning" id="toc-ai-agents-your-plan-is-sound-with-one-warning" class="nav-link" data-scroll-target="#ai-agents-your-plan-is-sound-with-one-warning">7. AI agents — your plan is sound, with one warning</a></li>
+  <li><a href="#slides-mayer-applied-to-your-files" id="toc-slides-mayer-applied-to-your-files" class="nav-link" data-scroll-target="#slides-mayer-applied-to-your-files">8. Slides — Mayer applied to your files</a></li>
+  <li><a href="#the-site-build-it-but-not-yet-and-not-for-this" id="toc-the-site-build-it-but-not-yet-and-not-for-this" class="nav-link" data-scroll-target="#the-site-build-it-but-not-yet-and-not-for-this">9. The site — build it, but not yet, and not for this</a></li>
+  <li><a href="#order-of-operations" id="toc-order-of-operations" class="nav-link" data-scroll-target="#order-of-operations">10. Order of operations</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="mbg4421-ders-yeniden-tasarım-planı" class="level1">
+<h1>MBG4421 — Ders Yeniden Tasarım Planı</h1>
+<blockquote class="blockquote">
+<p>Evidence base + runnable lecture template. Compiled 2026-09-28. Sourcing notes at the bottom. Vendor figures are vendor-reported; verify before depending on them.</p>
+</blockquote>
+<hr>
+<section id="diagnosis-your-own-numbers-first" class="level2">
+<h2 class="anchored" data-anchor-id="diagnosis-your-own-numbers-first">1. Diagnosis — your own numbers first</h2>
+<p>From <code>all-quiz-vize.csv</code> (n = 99 students):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Assessment</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">median</th>
+<th style="text-align: right;">%≥90</th>
+<th style="text-align: right;">%zero</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>quiz1</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">52.9</td>
+<td style="text-align: right;">55.0</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr class="even">
+<td>quiz2</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">65.8</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">22%</td>
+<td style="text-align: right;">4%</td>
+</tr>
+<tr class="odd">
+<td>quiz3</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">91.8</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;"><strong>69%</strong></td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr class="even">
+<td>vize1</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">72.2</td>
+<td style="text-align: right;">75.0</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr class="odd">
+<td>vize2</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;"><strong>38.7</strong></td>
+<td style="text-align: right;">37.5</td>
+<td style="text-align: right;"><strong>0%</strong></td>
+<td style="text-align: right;">0%</td>
+</tr>
+</tbody>
+</table>
+<p>Two things fall out, and both matter more than any opinion about “dull slides”:</p>
+<p><strong>quiz3 is dead as an instrument.</strong> 69% score ≥90, median is 100. A quiz that nearly everyone maxes measures nothing and asks nothing of the student. It has become a ritual.</p>
+<p><strong>vize1 → vize2 is a 33-point collapse</strong> (72.2 → 38.7, nobody ≥90). Vize 2 covers Ders 8–11: variant calling, ATAC-seq, metagenomics, machine learning. That is exactly the back half where you report the yawning starting at minute ten. The disengagement is not a vibe — it is priced into your gradebook. The course currently teaches the first half of the syllabus and stops.</p>
+</section>
+<section id="why-the-lecture-loses-them-four-causes-not-one" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-lecture-loses-them-four-causes-not-one">2. Why the lecture loses them — four causes, not one</h2>
+<p><strong>(a) Zero accountability.</strong> 150 people watch one person click. There is no instant in which not-paying-attention is visible to the student. Nothing they do or fail to do is ever observed. Engagement cannot survive that.</p>
+<p><strong>(b) The passive demo is dead time, not learning.</strong> Watching a GUI click for 35 minutes is high extraneous load and near-zero germane load — the learner has no decision to make, so nothing is encoded. This is the single biggest structural problem, and it is the one students are right to stop paying attention to.</p>
+<p><strong>(c) The slides actively hurt.</strong> <code>ders3.qmd</code> opens with 255 lines of format definitions (PDB, PDBQT, SMILES, SDF) before any Galaxy work happens. Mayer’s <strong>coherence principle</strong> — exclude extraneous material, learn more deeply — held in <strong>23 of 23 experimental tests, median effect size 0.86</strong> (Cambridge Handbook of Multimedia Learning, ch.&nbsp;12). A definition list narrated aloud is both extraneous <em>and</em> redundant: students do worse from animation + narration + on-screen text than from animation + narration alone. This is not “dull”. It is an anti-pattern with a d=0.86 effect working against you.</p>
+<p><strong>(d) The 10-minute attention claim is a myth — but that does not save you.</strong> Bradbury (2016), <em>Advances in Physiology Education</em> 40:509–513, “Attention span during lectures: 8 seconds, 10 minutes, or more?” is the standard citation. The 8-second figure popularly attributed to Microsoft actually came from a different source, and the 10-minute figure has no evidential basis. What is real is that attention decays and recovers when the learner is made to act. So the fix is not shorter lectures or faster slides. It is breaking the passive chain.</p>
+</section>
+<section id="the-one-change-that-matters-most" class="level2">
+<h2 class="anchored" data-anchor-id="the-one-change-that-matters-most">3. The one change that matters most</h2>
+<p><strong>Make them commit to an answer before you reveal anything.</strong></p>
+<p>Prediction → discuss → run → reveal. Peer Instruction (Crouch &amp; Mazur 2001, <em>AJP</em> 69:970–977) reports effect sizes of 0.34–0.57 on quantitative exam items (p = 0.001), with large within-session conceptual gains in more recent synthesis work.</p>
+<p>Why this fixes <em>your</em> specific problem: the demo stops being dead time, because the class has a stake in the outcome before you click. It costs you nothing to build, because the questions already exist in the tutorial you are teaching. And it works with no laptops — one phone tap per student.</p>
+<p><strong>Do not grade these for correctness.</strong> Students explicitly value anonymity (“no fear of humiliation if I get a question wrong”, Heaslip et al.&nbsp;2014). And giving extra points for <em>correct</em> poll answers has been shown to <em>lower</em> the quality of peer discussion (James 2006). Participation credit is fine; correctness credit is not.</p>
+<p><strong>Commit to 4 moments per lecture, every lecture.</strong> Inconsistent use is worse than never using it — students described a lecturer who “used it more or not at all” as the most common complaint about response systems (Nielsen, Hansen &amp; Stav 2013).</p>
+</section>
+<section id="what-to-use-in-the-room" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-use-in-the-room">4. What to use in the room</h2>
+<p>Free tier reality check, from each vendor’s own pages:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Free tier</th>
+<th>Verdict for 150 students</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Wooclap</strong></td>
+<td>1,000 participants/event, unlimited events, <strong>5 questions/event</strong></td>
+<td><strong>Use this.</strong></td>
+</tr>
+<tr class="even">
+<td>Mentimeter</td>
+<td><strong>50 participants per month</strong></td>
+<td>Unusable — one lecture exhausts a third of the term</td>
+</tr>
+<tr class="odd">
+<td>Poll Everywhere</td>
+<td>~40–50 participants</td>
+<td>Unusable</td>
+</tr>
+<tr class="even">
+<td>GTN built-in quiz</td>
+<td>free, open, already integrated</td>
+<td>Try it; scale unverified</td>
+</tr>
+</tbody>
+</table>
+<p>Mentimeter’s limit is confirmed on their own help centre and pricing page: free plans are capped at 50 participants <em>per month</em>, not per session. Two 25-person workshops exhaust it. This is the single most common piece of bad advice floating around for this use case — check your own tier before planning around it.</p>
+<p><strong>Week 1 plan: use Wooclap free. Build nothing.</strong> Five questions per event is exactly right — that is the number of commitment moments you want anyway.</p>
+<p>Use it anonymously. Never show a name next to an answer.</p>
+<p><strong>Paper fallback, non-negotiable:</strong> A/B/C/D cards on the desks before class. A WiFi failure then becomes a 60-second show of hands instead of an apology.</p>
+<section id="what-the-tool-is-for-and-is-not-for" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-tool-is-for-and-is-not-for">What the tool is for — and is not for</h3>
+<p>Nielsen, Hansen &amp; Stav (2013) asked students what mattered most in a response system. <strong>Teacher’s explanation: 62%.</strong> Immediate feedback from results: 14%. Increased engagement/motivation: 9%. The app’s job is to <em>find the muddiest point</em> so you can supply the 62%. It is not the lesson. If a poll does not change what you say next, cut it.</p>
+</section>
+</section>
+<section id="a-90-minute-lecture-written-out" class="level2">
+<h2 class="anchored" data-anchor-id="a-90-minute-lecture-written-out">5. A 90-minute lecture, written out</h2>
+<p>Against the real docking tutorial. Every question below is answerable from the tutorial text, so the reveals are honest.</p>
+<p><strong>00–05 — Cold open, no definitions.</strong> Project the two docking poses. Say nothing about docking. Ask: <em>“Hangisi daha iyi bağlanır?”</em> (skor −8.4 vs −5.7). Students vote. Do not reveal.</p>
+<p><strong>05–10 — Commit, then talk.</strong> Reveal. 60 seconds of neighbour discussion. Now ask again and show both distributions. This is where the “I have to follow” feeling is manufactured — they just watched the class be wrong together.</p>
+<p><strong>10–20 — The formats, as a transformation chain, not a glossary.</strong> One molecule, four representations, animated left to right: PDB → PDBQT → SMILES → SDF. At each arrow, one poll: <em>“Bu adımda ne kaybettik?”</em> (3D coords? charges? connectivity? nothing?). Delete the definition bullets. The chain teaches the same material and takes a third of the space.</p>
+<p><strong>20–25 — Why docking is an approximation.</strong> One diagram, no text. Rigid receptor, fixed protonation state. Say the sentence: <em>“Bunları sabit tutuyoruz çünkü hız lazım.”</em> That is the whole idea.</p>
+<p><strong>25–60 — The demo, with four commitment points inside it.</strong> This is the core change. Before you run each tool, one vote:</p>
+<ol type="1">
+<li>Before <code>grep</code>: <em>“HETATM’ları çıkardıktan sonra ~kaç atom kalır?”</em> — A) ~50
+<ol start="2" type="A">
+<li>~1500 C) ~5000 D) hiç değişmez. Then run it.</li>
+</ol></li>
+<li>Before ChEMBL (Tanimoto 40, Lipinski on): <em>“Kaç bileşik döner?”</em> — numeric guess. Reveal. This is where Lipinski’s bite becomes visible rather than recited.</li>
+<li>Before docking: <em>“En iyi skor kabaca ne olur?”</em> — A) −2 B) −5 C) −9 D) −15. Answer is −8.4. This installs what kcal/mol actually means.</li>
+<li>Before fpocket: <em>“Ligand hangi cepte — pocket1 mi pocket2 mi?”</em> Students predict. Then reveal the truth from the tutorial: <strong>it is pocket2, the second-best scoring pocket.</strong> fpocket ranks the real binding site second.</li>
+</ol>
+<p>Point 4 is the best moment in the lecture. It is a genuine surprise, it is verifiable, and it teaches calibrated distrust of scoring functions — a real professional habit. Do not skip it.</p>
+<p><strong>60–70 — The payoff.</strong> The binding-pose animation. They predicted it thirty minutes ago. Now it is theirs.</p>
+<p><strong>70–85 — Confusion check.</strong> One poll: <em>“En çok nerede kayboldunuz?”</em> four options. Re-teach that one step. This is the muddiest-point instrument doing its actual job.</p>
+<p><strong>85–90 — Exit ticket.</strong> One question, and the pre-class assignment for next week, stated out loud.</p>
+</section>
+<section id="getting-them-to-study-at-home" class="level2">
+<h2 class="anchored" data-anchor-id="getting-them-to-study-at-home">6. Getting them to study at home</h2>
+<section id="your-actual-objection-answered" class="level3">
+<h3 class="anchored" data-anchor-id="your-actual-objection-answered">Your actual objection, answered</h3>
+<p><em>“It feels strange to tell students to prepare for a topic they don’t know yet.”</em></p>
+<p>That objection assumes you are asking them to read a chapter. Do not do that. The evidence is for <strong>targeted</strong> pre-reading, and it is strong:</p>
+<p>Heiner, Banet &amp; Wieman (2014), <em>American Journal of Physics</em>, “Preparing students for class: How to get 80% of students reading the textbook before class”, in two large science courses: - Baseline in the literature: <strong>70–80% do not read before class.</strong> - Their intervention: short reading (~1 hour) with <strong>explicit guidance on where to focus</strong>, a <strong>clear link to the immediately upcoming class</strong>, plus a <strong>short online quiz (10–15 min)</strong> administered before class. - Result: <strong>80% read regularly; &gt;95% at least look at it.</strong></p>
+<p>The mechanism is the quiz, not the reading. Students do not see the link between reading and their grade, so reading stays low-priority. The quiz makes the link explicit. Unknown topic is irrelevant — the reading is <em>targeted at next week’s class</em>, which is exactly why it works.</p>
+<p><strong>Your format already exists:</strong> 10–15 min, online, before class, tied to a grade. Keep the quiz. Fix its <em>content</em> — it is currently testing recall of things like “what is a PDBQT” (score: 69% get ≥90). Make it test prediction about next week’s material, so nobody can pass on memory alone.</p>
+</section>
+<section id="three-fixes-to-the-at-home-material-cheapest-first" class="level3">
+<h3 class="anchored" data-anchor-id="three-fixes-to-the-at-home-material-cheapest-first">Three fixes to the at-home material, cheapest first</h3>
+<ol type="1">
+<li><p><strong>Turn on Galaxy Tutorial Mode.</strong> Confirmed feature (GTN FAQ: <code>faqs/galaxy/tutorial_mode.html</code>). Students open the curriculum icon inside Galaxy and the tutorial runs <em>in</em> Galaxy. It pins tool versions automatically — which removes the most common real reason students give up: “the tool in the tutorial is not the tool I have.” Tell them to use it. Nobody is using it.</p></li>
+<li><p><strong>Fork the tutorial, don’t link it.</strong> For each lecture, a copy with <em>your</em> questions and <em>your</em> worked outputs. GTN quizzes are plain YAML in a <code>quiz/</code> subdirectory, question types <code>choose-1</code>, <code>choose-many</code>, <code>poll</code>, with images and timeouts. You can run these standalone as self-study. This is the “nobody reads the material” problem: the upstream tutorial is not addressed to your class, and students can feel that.</p></li>
+<li><p><strong>Give them a completion, not a reading.</strong> One line at the end of each lecture: <em>“To submit next week, open the tutorial in Tutorial Mode and answer the 3 boxed questions.”</em> Concrete, small, gradeable.</p></li>
+</ol>
+</section>
+</section>
+<section id="ai-agents-your-plan-is-sound-with-one-warning" class="level2">
+<h2 class="anchored" data-anchor-id="ai-agents-your-plan-is-sound-with-one-warning">7. AI agents — your plan is sound, with one warning</h2>
+<p><strong><code>galaxyproject/galaxy-mcp</code> exists and is substantial.</strong> 443 commits, official org, published to PyPI as <code>galaxy-mcp</code>, built on BioBlend. It covers: tool search, tool schema inspection, tool execution, IWC workflow import and invocation, history/dataset/ collection management, file upload and download, and Galaxy Pages (notebooks + reports) with revision history. There is a TypeScript sibling (<code>galaxy-agent-tools</code>) offering the same operations as a CLI and an MCP server. OAuth transport with per-session credential isolation means multiple students can share one server with separate Galaxy identities. It also has a “code-mode” discovery mode that collapses the catalog into three meta-tools so an agent pays for a tool schema only when it uses it.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GALAXY_URL</span><span class="op">=</span><span class="st">"https://usegalaxy.eu/"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GALAXY_API_KEY</span><span class="op">=</span><span class="st">"..."</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uvx</span> galaxy-mcp          <span class="co"># stdio, for OpenCode Desktop / Claude Desktop</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Your OpenCode Desktop + Galaxy MCP plan is the right plan. It is already built.</p>
+<p><strong>The warning — this is the part that matters.</strong> Bastani et al.&nbsp;(PNAS, 2025), “Generative AI without guardrails can harm learning”, large-scale field experiment:</p>
+<ul>
+<li>Students with a <strong>plain ChatGPT tutor</strong> performed <em>better on the practice problems</em>.</li>
+<li>On the subsequent <strong>unaided</strong> exam, the GPT Base arm <strong>degraded by 0.054 out of 1.0</strong> relative to control — <strong>a 17% reduction</strong>. Practice performance went up, unaided ability went down.</li>
+<li>The <strong>guardrailed tutor</strong> (GPT Tutor) was statistically indistinguishable from control: −0.004, an order of magnitude smaller.</li>
+</ul>
+<p>So “let them talk to an AI agent at home” is precisely the configuration that measured <em>harm</em>. The fix is scaffolding, not access:</p>
+<ul>
+<li>Require them to <strong>predict an output before running it</strong>, and record the prediction.</li>
+<li>Require them to <strong>state the parameter they think matters and why</strong>, then test it.</li>
+<li>Forbid “just do the tutorial for me”; require them to explain each step in their own words in a Galaxy <strong>Page</strong> (the MCP server writes these, so the agent can hold them to it).</li>
+</ul>
+<p>Scaffolded agent use ≈ neutral. Unscaffolded ≈ −17%.</p>
+</section>
+<section id="slides-mayer-applied-to-your-files" class="level2">
+<h2 class="anchored" data-anchor-id="slides-mayer-applied-to-your-files">8. Slides — Mayer applied to your files</h2>
+<p>Non-negotiable rules for <code>ders*.qmd</code>:</p>
+<ol type="1">
+<li><strong>No bullet list longer than 4 items, and never a glossary.</strong> Your PDB/PDBQT/ SMILES/SDF pages are a glossary. Convert to the transformation chain (§5).</li>
+<li><strong>Never read your slides.</strong> If it is on screen, you should not say it verbatim. That is the redundancy principle.</li>
+<li><strong>One idea per slide, signalled</strong> — highlight the one thing that matters. A slide with five bold points signals nothing.</li>
+<li><strong>A picture carrying the concept beats any list you have.</strong> You said this yourself and the research agrees; the catch is the picture must be <em>the</em> concept, not decoration beside the text.</li>
+<li><strong>Consistency beats novelty.</strong> If the live poll is a ritual, it works. If it is a surprise, the first week is memorable and week 12 is not.</li>
+</ol>
+</section>
+<section id="the-site-build-it-but-not-yet-and-not-for-this" class="level2">
+<h2 class="anchored" data-anchor-id="the-site-build-it-but-not-yet-and-not-for-this">9. The site — build it, but not yet, and not for this</h2>
+<p>You asked whether to build a Vercel app. Honest answer: <strong>not in week 1.</strong> Wooclap free covers the in-class problem today at zero risk. Build only when you hit a wall that no tool removes, and there are exactly two:</p>
+<ul>
+<li><strong>Pre-class SMILES collection.</strong> A textarea on your own domain, server-side validated, displayed at the top of the next lecture. Every entry is a real structure a student cared enough to type. No hosted tool does this.</li>
+<li><strong>Live branching.</strong> The class votes which parameter or step you run next. This is the highest-engagement-per-minute interaction available and the most expensive to author, because every branch needs a pre-rehearsed path through Galaxy.</li>
+</ul>
+<p>If you do build: the boring choice is Supabase Realtime (free, 200 concurrent connections, 100 msg/s) plus static HTML on Vercel. Set the Vercel functions region explicitly to <code>fra1</code> (Frankfurt) — there is no Turkey region and the default is <code>iad1</code>, which is a long round trip from Istanbul. <strong>Do not rate-limit by IP</strong>: 150 phones behind one campus NAT share one public address, so an IP-keyed limit throttles the entire lecture hall. Rate-limit on a per-lecture join token plus a device id. Note that free Supabase projects pause after a week of inactivity — build in August and it may be paused on lecture day.</p>
+<p>These limits come from vendor documentation and should be re-checked at build time; they change.</p>
+</section>
+<section id="order-of-operations" class="level2">
+<h2 class="anchored" data-anchor-id="order-of-operations">10. Order of operations</h2>
+<ol type="1">
+<li><strong>This week.</strong> Create one Wooclap free account. Put A/B/C/D cards on the desks. Run the 5 commitment points from §5 on a lecture you have already prepared. Nothing else changes.</li>
+<li><strong>Next lecture.</strong> Read out the prediction distribution before you demo. Take the muddiest-point vote at the end. This is the whole intervention.</li>
+<li><strong>Before next term.</strong> Rewrite one lecture’s slides against the Mayer rules in §8. One lecture, not eleven.</li>
+<li><strong>Then.</strong> Target the pre-class quiz content at prediction rather than recall. Turn on Tutorial Mode instructions.</li>
+<li><strong>Only then.</strong> Consider the site, and the Galaxy MCP at-home track, with the scaffolding in §7.</li>
+</ol>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<ul>
+<li>Freeman et al.&nbsp;(2014) PNAS 111(23):8410–8415 — 225 studies; failure 33.8% traditional vs 21.8% active learning.</li>
+<li>Mayer, <em>Cambridge Handbook of Multimedia Learning</em> ch.&nbsp;12 — coherence principle, 23/23 tests, median effect size 0.86.</li>
+<li>Bradbury (2016) <em>Adv Physiol Educ</em> 40:509–513 — “8 seconds, 10 minutes, or more?” (title/venue verified; full text not read).</li>
+<li>Heiner, Banet &amp; Wieman (2014) <em>Am J Phys</em> — “Preparing students for class: how to get 80% of students reading”, doi 10.1119/1.4895008 (full text read).</li>
+<li>Bastani et al.&nbsp;(2025) PNAS — “Generative AI without guardrails can harm learning”, PMC12232635 (full text read).</li>
+<li>Crouch &amp; Mazur (2001) <em>Am J Phys</em> 69:970–977 — Peer Instruction, effect sizes 0.34–0.57.</li>
+<li>Nielsen, Hansen &amp; Stav (2013) <em>Research in Learning Technology</em> 21, doi 10.3402/rlt.v21i0.18989 — 3-year study, 50–70 students/class (secondary sourcing for the 62/14/9 split).</li>
+<li>Heaslip, Donovan &amp; Cullen (2014) <em>Active Learning in Higher Education</em> 15(1):11–24 — anonymity, n=120.</li>
+<li>James (2006) <em>Am J Phys</em> 8:689–691 — points for correct answers lower discussion quality.</li>
+<li>GTN: <code>faqs/galaxy/tutorial_mode.html</code>; <code>topics/contributing/tutorials/create-new-tutorial-quiz/tutorial.html</code>; <code>create-new-tutorial-tours/tutorial.html</code>.</li>
+<li><code>github.com/galaxyproject/galaxy-mcp</code> — README read directly.</li>
+<li>Mentimeter free-tier limit: help.mentimeter.com/en/articles/465589 and mentimeter.com/plans.</li>
+<li>Wooclap free-tier figures: wooclap.com comparison pages (vendor self-reported).</li>
+<li>Docking tutorial: training.galaxyproject.org …/computational-chemistry/tutorials/cheminformatics/tutorial.html (full text read; all §5 questions verified against it).</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

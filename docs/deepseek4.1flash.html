@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>deepseek4.1flash – MBG4421 Biyoinformatik</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-076918ad3938a93c4b6b00e33e86c294.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">MBG4421 Biyoinformatik</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Ana Sayfa</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Hakkında</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notlar.html"> 
+<span class="menu-text">Notlar</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#mbg4421-biyoinformatik-dersi-daha-etkileşimli-hale-getirme-bulgular-ve-öneriler" id="toc-mbg4421-biyoinformatik-dersi-daha-etkileşimli-hale-getirme-bulgular-ve-öneriler" class="nav-link active" data-scroll-target="#mbg4421-biyoinformatik-dersi-daha-etkileşimli-hale-getirme-bulgular-ve-öneriler">MBG4421 Biyoinformatik — Dersi Daha Etkileşimli Hale Getirme: Bulgular ve Öneriler</a>
+  <ul class="collapse">
+  <li><a href="#kısa-özet-tldr" id="toc-kısa-özet-tldr" class="nav-link" data-scroll-target="#kısa-özet-tldr">0. Kısa Özet (TL;DR)</a></li>
+  <li><a href="#neden-şu-an-kopuyor-kanıt" id="toc-neden-şu-an-kopuyor-kanıt" class="nav-link" data-scroll-target="#neden-şu-an-kopuyor-kanıt">1. Neden şu an kopuyor? (Kanıt)</a></li>
+  <li><a href="#ders-içi-etkileşim-mekanikleri-laptop-gerekmez" id="toc-ders-içi-etkileşim-mekanikleri-laptop-gerekmez" class="nav-link" data-scroll-target="#ders-içi-etkileşim-mekanikleri-laptop-gerekmez">2. Ders İçi Etkileşim Mekanikleri (laptop gerekmez)</a>
+  <ul class="collapse">
+  <li><a href="#hazır-içerik-gtn-tutorialları-zaten-soru-içeriyor" id="toc-hazır-içerik-gtn-tutorialları-zaten-soru-içeriyor" class="nav-link" data-scroll-target="#hazır-içerik-gtn-tutorialları-zaten-soru-içeriyor">Hazır içerik: GTN tutorial’ları zaten soru içeriyor</a></li>
+  </ul></li>
+  <li><a href="#vercel-sitesi-canlı-ders-konsolu-asıl-kaldıraç" id="toc-vercel-sitesi-canlı-ders-konsolu-asıl-kaldıraç" class="nav-link" data-scroll-target="#vercel-sitesi-canlı-ders-konsolu-asıl-kaldıraç">3. Vercel Sitesi: “Canlı Ders Konsolu” (asıl kaldıraç)</a>
+  <ul class="collapse">
+  <li><a href="#mvp-bir-hafta-sonu-bir-ajanla-yapılabilir" id="toc-mvp-bir-hafta-sonu-bir-ajanla-yapılabilir" class="nav-link" data-scroll-target="#mvp-bir-hafta-sonu-bir-ajanla-yapılabilir">MVP (bir hafta sonu bir ajanla yapılabilir)</a></li>
+  <li><a href="#uzatma" id="toc-uzatma" class="nav-link" data-scroll-target="#uzatma">Uzatma</a></li>
+  <li><a href="#teknoloji-sıkıcı-ucuz" id="toc-teknoloji-sıkıcı-ucuz" class="nav-link" data-scroll-target="#teknoloji-sıkıcı-ucuz">Teknoloji (sıkıcı, ucuz)</a></li>
+  </ul></li>
+  <li><a href="#ai-ajanları-derste-ve-evde" id="toc-ai-ajanları-derste-ve-evde" class="nav-link" data-scroll-target="#ai-ajanları-derste-ve-evde">4. AI Ajanları — Derste ve Evde</a>
+  <ul class="collapse">
+  <li><a href="#a.-kurulum-doğrulandı" id="toc-a.-kurulum-doğrulandı" class="nav-link" data-scroll-target="#a.-kurulum-doğrulandı">4a. Kurulum (doğrulandı)</a></li>
+  <li><a href="#b.-derste-sahnede-ajan-kâhin-değil-foil" id="toc-b.-derste-sahnede-ajan-kâhin-değil-foil" class="nav-link" data-scroll-target="#b.-derste-sahnede-ajan-kâhin-değil-foil">4b. Derste: “sahnede ajan” — kâhin değil, <strong>foil</strong></a></li>
+  <li><a href="#c.-evde-tekrarlanabilir-pratik-notlanabilir-kanıt" id="toc-c.-evde-tekrarlanabilir-pratik-notlanabilir-kanıt" class="nav-link" data-scroll-target="#c.-evde-tekrarlanabilir-pratik-notlanabilir-kanıt">4c. Evde: tekrarlanabilir pratik + notlanabilir kanıt</a></li>
+  <li><a href="#d.-öğrenciye-söylenecek-uyarılar" id="toc-d.-öğrenciye-söylenecek-uyarılar" class="nav-link" data-scroll-target="#d.-öğrenciye-söylenecek-uyarılar">4d. Öğrenciye söylenecek uyarılar</a></li>
+  </ul></li>
+  <li><a href="#evde-çalıştırma-asıl-hesap-verebilirlik-açığı" id="toc-evde-çalıştırma-asıl-hesap-verebilirlik-açığı" class="nav-link" data-scroll-target="#evde-çalıştırma-asıl-hesap-verebilirlik-açığı">5. Evde Çalıştırma (asıl hesap verebilirlik açığı)</a></li>
+  <li><a href="#quarto-slaytlarını-daha-az-donuk-yapma" id="toc-quarto-slaytlarını-daha-az-donuk-yapma" class="nav-link" data-scroll-target="#quarto-slaytlarını-daha-az-donuk-yapma">6. Quarto Slaytlarını Daha Az Donuk Yapma</a></li>
+  <li><a href="#somut-100-dakikalık-ders-planı-proteinligand-docking" id="toc-somut-100-dakikalık-ders-planı-proteinligand-docking" class="nav-link" data-scroll-target="#somut-100-dakikalık-ders-planı-proteinligand-docking">7. Somut 100 Dakikalık Ders Planı (protein–ligand docking)</a></li>
+  <li><a href="#haftalık-devreye-alma-hepsini-bir-anda-yapma" id="toc-haftalık-devreye-alma-hepsini-bir-anda-yapma" class="nav-link" data-scroll-target="#haftalık-devreye-alma-hepsini-bir-anda-yapma">8. 3 Haftalık Devreye Alma (hepsini bir anda yapma)</a></li>
+  <li><a href="#riskler-dürüst-uyarılar" id="toc-riskler-dürüst-uyarılar" class="nav-link" data-scroll-target="#riskler-dürüst-uyarılar">9. Riskler / dürüst uyarılar</a></li>
+  <li><a href="#kaynaklar" id="toc-kaynaklar" class="nav-link" data-scroll-target="#kaynaklar">10. Kaynaklar</a></li>
+  <li><a href="#sıradaki-somut-adımlar" id="toc-sıradaki-somut-adımlar" class="nav-link" data-scroll-target="#sıradaki-somut-adımlar">11. Sıradaki Somut Adımlar</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="mbg4421-biyoinformatik-dersi-daha-etkileşimli-hale-getirme-bulgular-ve-öneriler" class="level1">
+<h1>MBG4421 Biyoinformatik — Dersi Daha Etkileşimli Hale Getirme: Bulgular ve Öneriler</h1>
+<p>Bu dosya, mevcut ders materyallerinin (Quarto notları, Galaxy Training tutorial’ları, quiz/yoklama CSV’leri) incelenmesi ve literatür/tarayıcı araştırması sonucunda hazırlanmıştır.</p>
+<hr>
+<section id="kısa-özet-tldr" class="level2">
+<h2 class="anchored" data-anchor-id="kısa-özet-tldr">0. Kısa Özet (TL;DR)</h2>
+<p>Dersin sıkıcı olmasının nedeni içerik değil, <strong>yapı</strong>. Öğrenci Galaxy’ye tıklayan birini izlerken hiçbir şey <strong>üretmiyor</strong>; dolayısıyla hesap verebilirlik, geri çağırma (retrieval) ve bahis (stakes) yok. Çözüm güzel slayt değil, bir <strong>mekanik</strong>: her 8–12 dakikada bir salon <strong>görünür ve sayılabilir bir cevap üretmeli</strong>, ve sonucun açıklanması bu cevaba bağlı olmalı (gating).</p>
+<p>Üç eksen:</p>
+<ol type="1">
+<li><strong>Ders içi etkileşim</strong> — POE (öngör-gözlemle-açıkla), parametre oylaması, bekleme süreli cold call, düşün-eşleş-paylaş, arka kanal soru-cevap, çıkış bileti.</li>
+<li><strong>Canlı ders sitesi (Vercel)</strong> — QR ile katılım, canlı histogram, hız puanı/seri, ve en önemlisi <strong>“≥%70 cevaplanana kadar hocanın Next butonu kilitli”</strong> mekaniği.</li>
+<li><strong>AI ajanları</strong> — Galaxy MCP ile evde tekrarlanabilir pratik; derste “sahnede ajan” (doğru cevap makinesi değil, eleştirilecek bir <em>foil</em>).</li>
+<li><strong>Evde çalışma</strong> — Just-in-Time Teaching (JiTT) ön quizi + aralıklı geri çağırma + GTN sertifikası
+<ul>
+<li>Galaxy history teslimi.</li>
+</ul></li>
+</ol>
+<hr>
+</section>
+<section id="neden-şu-an-kopuyor-kanıt" class="level2">
+<h2 class="anchored" data-anchor-id="neden-şu-an-kopuyor-kanıt">1. Neden şu an kopuyor? (Kanıt)</h2>
+<ul>
+<li><strong>Freeman et al.&nbsp;2014 (PNAS, 225 çalışma, STEM):</strong> Aktif öğrenme, sınav puanlarını ~0.47 SD artırdı, kalma olasılığını ~1.95× azalttı. Etki tüm sınıf büyüklüklerinde geçerli. https://www.pnas.org/doi/10.1073/pnas.1319030111</li>
+<li><strong>Deslauriers et al.&nbsp;2019 (PNAS):</strong> Büyük fizik dersinde aktif öğrenen öğrenciler <strong>daha çok öğrendi ama daha az öğrendiklerini hissetti</strong>. Efor kötü hissettirir. Yani esneme kısmen bundan. Sonuç: aktiviteyi öğrenciye <strong>açıkça çerçevelemek</strong> gerekir (“bu daha zor hissettiriyor çünkü düşünüyorsun, kötü olduğu için değil”). https://www.pnas.org/doi/10.1073/pnas.1821936116</li>
+<li><strong>Biyoinformatik özelinde:</strong> aktif, bağlam-zengin, uygulamalı eğitim pasifi yener; 10–15 dakikalık tempo kırılmaları öğrencilerce olumlu karşılanır. GTN’nin kendi train-the-trainer materyali motivasyonun <strong>değer + öz-yeterlik + destek</strong> üçlüsüne bağlı olduğunu söyler. https://training.galaxyproject.org/training-material/topics/teaching/</li>
+<li><strong>Dunlosky et al.&nbsp;2013:</strong> en yüksek faydalı iki teknik <strong>practice testing (retrieval practice)</strong> ve <strong>distributed practice (spacing)</strong>. Yeniden okuma değil.</li>
+</ul>
+<p>Mevcut durumda altyapı zaten var: <code>all-quiz-vize.csv</code>, <code>quiz3-vize2.csv</code> ile quiz notları ve <code>notlar.qmd</code> ile yoklama/puanlama işleniyor. Eksik olan <strong>ders içi</strong> etkileşim.</p>
+<hr>
+</section>
+<section id="ders-içi-etkileşim-mekanikleri-laptop-gerekmez" class="level2">
+<h2 class="anchored" data-anchor-id="ders-içi-etkileşim-mekanikleri-laptop-gerekmez">2. Ders İçi Etkileşim Mekanikleri (laptop gerekmez)</h2>
+<p>Efor → etki sırasına göre. 3 tanesiyle başla, sonra ekle.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 21%">
+<col style="width: 16%">
+<col style="width: 40%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Mekanik</th>
+<th>Nedir</th>
+<th>Neden işe yarar</th>
+<th>Efor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td><strong>Öngör–Gözlemle–Açıkla (POE)</strong></td>
+<td>Tıklamadan önce salona sonucu tahmin ettir</td>
+<td>Yanlış kavramları ortaya çıkarır; demoyu <em>onların testi</em> yapar</td>
+<td>çok az</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td><strong>Parametre oylaması / dallanan demo</strong></td>
+<td>Sınıf ayarı seçer (Tanimoto eşiği, hangi grep, hangi araç), sen canlı çalıştırırsın</td>
+<td>Onların seçimi sonucu değiştirir → izlemek zorunda kalırlar</td>
+<td>az</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td><strong>Cold call + bekleme süresi</strong></td>
+<td>Soruyu tüm sınıfa sor → 3–5 sn bekle → (dönen listeden) bir öğrenciye sor</td>
+<td>Bir üniversite çalışmasında sonraki gönüllü konuşmada ~%60 artış; cinsiyet açığını kapatır</td>
+<td>çok az</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td><strong>Düşün-eşleş-paylaş</strong></td>
+<td>60 sn komşuyla tartış, sonra cevapla</td>
+<td>Düşük riskli, sıkışık sıralarda da çalışır</td>
+<td>çok az</td>
+</tr>
+<tr class="odd">
+<td>A5</td>
+<td><strong>Arka kanal soru-cevap + oylama</strong></td>
+<td>Projeksiyona canlı soru kuyruğu (Slido/Mentimeter ücretsiz katman)</td>
+<td>Pasif öğrenci el kaldırmadan sorar</td>
+<td>az</td>
+</tr>
+<tr class="even">
+<td>A6</td>
+<td><strong>Muddiest point / çıkış bileti</strong></td>
+<td>Son 2 dk: “hâlâ belirsiz olan tek şey”</td>
+<td>Bir sonraki dersi ilk 3 soruyla açarsın</td>
+<td>çok az</td>
+</tr>
+<tr class="odd">
+<td>A7</td>
+<td><strong>Düşük teknoloji oylama</strong></td>
+<td>ABCD kartları, parmakla 1–5, veya <strong>Plickers</strong> (öğrenci basılı kart tutar, sen telefonla okutursun)</td>
+<td>Telefon yasak/sorunluysa çalışır</td>
+<td>çok az</td>
+</tr>
+</tbody>
+</table>
+<section id="hazır-içerik-gtn-tutorialları-zaten-soru-içeriyor" class="level3">
+<h3 class="anchored" data-anchor-id="hazır-içerik-gtn-tutorialları-zaten-soru-içeriyor">Hazır içerik: GTN tutorial’ları zaten soru içeriyor</h3>
+<p>Her GTN tutorial’ında <code>Question</code>/<code>Solution</code> kutuları ve <code>Hands On</code> adımları var. Bunları olduğu gibi A1/A2 oylamasına çevir. Docking tutorial’ı (ders4/ders3 bağlamı) için somut kancalar:</p>
+<ul>
+<li><code>Get PDB 2brc</code> sonrası: <em>“Bu dosyada ne var? Sadece protein / Sadece ligand / İkisi + su?”</em> (cevap: ikisi de; HETATM’ler dosya sonunda)</li>
+<li>İlk grep öncesi: <em>“Ligand satırları <code>ATOM</code> mı <code>HETATM</code> mı?”</em></li>
+<li>ChEMBL araması öncesi: <em>“Tanimoto eşiği yükselirse daha çok / daha az / aynı sayıda bileşik mi döner?”</em></li>
+<li>Docking öncesi: <em>“Ligand nereye bağlanacak — N-terminus ATP cebi (doğru) yoksa başka yer mi?”</em> → docking kutusunu ortaya çıkarır</li>
+<li>Skorlama sonrası: <em>“Daha düşük bağlanma enerjisi = daha güçlü mü zayıf mı bağlanma?”</em></li>
+</ul>
+<p>Yani 50 dakikalık blokta <strong>5 zorunlu cevap</strong>, bedavaya.</p>
+<hr>
+</section>
+</section>
+<section id="vercel-sitesi-canlı-ders-konsolu-asıl-kaldıraç" class="level2">
+<h2 class="anchored" data-anchor-id="vercel-sitesi-canlı-ders-konsolu-asıl-kaldıraç">3. Vercel Sitesi: “Canlı Ders Konsolu” (asıl kaldıraç)</h2>
+<p>Sohbet uygulaması değil. Tek bir mekanik lazım: <strong>açıklama, salonun cevabına bağlı (gated) olsun.</strong> Öğrencinin “takip etmek zorundayım” hissi buradan gelir.</p>
+<section id="mvp-bir-hafta-sonu-bir-ajanla-yapılabilir" class="level3">
+<h3 class="anchored" data-anchor-id="mvp-bir-hafta-sonu-bir-ajanla-yapılabilir">MVP (bir hafta sonu bir ajanla yapılabilir)</h3>
+<ul>
+<li><strong>Kısa URL + her slaytta QR</strong> ile katılım, giriş yok; kimlik = öğrenci no + rumuz.</li>
+<li>Soru tipleri: çoktan seçmeli (canlı histogram), 1–5 kaydırıcı, kısa metin (kelime bulutu), “sayıyı tahmin et”.</li>
+<li><strong>Hız puanı</strong>: doğru cevaba erken verene düşen puan; <strong>seri (streak)</strong>; ders bazlı liderlik tablosu.</li>
+<li><strong>Kapı (gate)</strong>: hocanın “İleri →” butonu, ≥%70 cevap gelene kadar <strong>kilitli</strong>. Projeksiyonda <code>42/78 cevapladı</code> görünür.</li>
+<li><strong>Açıklama ekranı</strong>: histogram + “%X’iniz şöyle dedi” + doğru cevap.</li>
+<li><strong>Çıkış bileti</strong> alanı aynı DB’ye bağlı.</li>
+</ul>
+</section>
+<section id="uzatma" class="level3">
+<h3 class="anchored" data-anchor-id="uzatma">Uzatma</h3>
+<ul>
+<li><strong>Takım modu</strong> (rastgele 4 kişilik gruplar, takım puanı) — bireysel aleni sıralama motivasyonu bozabilir; literatür karışık. Takım/gizli çerçeve daha güvenli.</li>
+<li>Slayt bazlı anonim “kafa karışıklığı ısı haritası”, Quarto notlarına aktarılır.</li>
+<li>Ders sonrası “en belirsiz 3 nokta”yu ertesi gün siteye otomatik yayınla.</li>
+</ul>
+</section>
+<section id="teknoloji-sıkıcı-ucuz" class="level3">
+<h3 class="anchored" data-anchor-id="teknoloji-sıkıcı-ucuz">Teknoloji (sıkıcı, ucuz)</h3>
+<pre class="mermaid"><code>flowchart LR
+  S[Ogrenci telefonu&lt;br/&gt;QR -&gt; Vercel sayfasi] --&gt;|cevap POST| API[Next.js API route&lt;br/&gt;Vercel]
+  API --&gt; DB[(Postgres&lt;br/&gt;Supabase)]
+  DB --&gt;|Realtime kanal| P[Projeksiyon&lt;br/&gt;hoca sayfasi]
+  P --&gt;|Next, %cevap ile kapili| API
+  DB --&gt;|CSV disa aktarim| G[Not defteri / OBS]</code></pre>
+<ul>
+<li><strong>Next.js (App Router) + Vercel</strong>; <strong>Supabase</strong> (Postgres + Realtime) veya Upstash Redis pub/sub.</li>
+<li>Takma kimlik; öğrenci numarasını <strong>hash’li</strong> sakla.</li>
+<li>⚠️ <strong>KVKK</strong>: ne topladığını, nedenini, saklama süresini öğrenciye söyle; ya da numarayı kimliğe bağlama (puan için katılmak isterse opsiyonel).</li>
+</ul>
+<p><strong>Neden Slido/Mentimeter yerine kendin yapmalısın?</strong> Ücretsiz katmanlar katılımcı/soru sayısını sınırlar — ~90 öğrencide duvara çarparsın ve kendi slaytlarını kapılayamazsın (gate). Kendi barındırdığın sürüm kapı + not defteri entegrasyonunu verir.</p>
+<hr>
+</section>
+</section>
+<section id="ai-ajanları-derste-ve-evde" class="level2">
+<h2 class="anchored" data-anchor-id="ai-ajanları-derste-ve-evde">4. AI Ajanları — Derste ve Evde</h2>
+<section id="a.-kurulum-doğrulandı" class="level3">
+<h3 class="anchored" data-anchor-id="a.-kurulum-doğrulandı">4a. Kurulum (doğrulandı)</h3>
+<p>Galaxy resmî bir MCP sunucusu yayınlıyor (<code>galaxy-mcp</code>, PyPI; TS varyantı da var):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uvx</span> galaxy-mcp                      <span class="co"># stdio (yerel istemciler)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># veya paylaşımlı sınıf sunucusu için HTTP + OAuth:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GALAXY_URL</span><span class="op">=</span><span class="st">"https://usegalaxy.eu/"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GALAXY_MCP_PUBLIC_URL</span><span class="op">=</span><span class="st">"https://mcp.ornekdomain.com"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GALAXY_MCP_SESSION_SECRET</span><span class="op">=</span><span class="st">"</span><span class="va">$(</span><span class="ex">openssl</span> rand <span class="at">-hex</span> 32<span class="va">)</span><span class="st">"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">uvx</span> galaxy-mcp <span class="at">--transport</span> streamable-http <span class="at">--host</span> 0.0.0.0 <span class="at">--port</span> 8000</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Stdio istemci yapılandırması: <code>GALAXY_URL</code> + <code>GALAXY_API_KEY</code> ortam değişkenleri.</li>
+<li><strong>OpenCode Desktop</strong> MCP destekler; yapılandırma Linux’ta <code>~/.config/opencode/</code>, Windows’ta <code>%APPDATA%\opencode\</code>, macOS’ta <code>~/Library/Application Support/opencode/</code>. <code>opencode mcp add</code> komutu adım adım ekler. https://opencode.ai/docs/</li>
+<li>Claude Desktop karşılığı: <code>claude_desktop_config.json</code> → <code>mcpServers.galaxy-mcp {command: uvx, args:[galaxy-mcp], env:{GALAXY_URL, GALAXY_API_KEY}}</code>. Kaynak: https://github.com/galaxyproject/galaxy-mcp</li>
+<li>⚠️ Tutorial’ın kendi belirttiği arıza: ChEMBL aracı bazen boş sonuç döner → yeniden çalıştır veya Tanimoto’yu düşür. Bu mükemmel bir ders anıdır (bkz. 4b).</li>
+</ul>
+</section>
+<section id="b.-derste-sahnede-ajan-kâhin-değil-foil" class="level3">
+<h3 class="anchored" data-anchor-id="b.-derste-sahnede-ajan-kâhin-değil-foil">4b. Derste: “sahnede ajan” — kâhin değil, <strong>foil</strong></h3>
+<p>Etkileşim için en yüksek değerli AI kullanımı budur, çünkü öğrencileri <strong>denetçiye</strong> çevirir:</p>
+<ol type="1">
+<li>Doğal dille prompt yazarsın: <em>“Bu ligandi Galaxy kullanarak Hsp90’a dock et.”</em></li>
+<li><strong>POE oylaması</strong>: “Ajan önce hangi aracı seçecek? Nerede yanılacak?”</li>
+<li>Ajan araçları/adımları önerir; sınıf <strong>kabul / reddet / düzelt</strong> diye oylar.</li>
+<li>Çalıştırırsın; GTN’deki beklenen adımlarla karşılaştırırsın; ajanın <em>neden</em> onu seçtiğini tartışırsın (araç keşfi gerçek bir beceridir).</li>
+<li>Bilerek kötü prompt verirsin (yanlış PDB ID, eksik datatype) ve sınıf yakalasın.</li>
+</ol>
+<p>Öğretir: AI çıktısını eleştirme, araç keşfi, tekrarlanabilirlik. Hazırlık maliyeti düşük, çünkü ajan transkripti ders materyalin olur.</p>
+</section>
+<section id="c.-evde-tekrarlanabilir-pratik-notlanabilir-kanıt" class="level3">
+<h3 class="anchored" data-anchor-id="c.-evde-tekrarlanabilir-pratik-notlanabilir-kanıt">4c. Evde: tekrarlanabilir pratik + notlanabilir kanıt</h3>
+<ul>
+<li>Öğrenciler aynı tutorial’ı sohbet ederek çalıştırır (Galaxy MCP + OpenCode/Claude) → <strong>yaparlar</strong>, okumazlar.</li>
+<li>Ödev çıktısı = <strong>paylaşılan Galaxy history linki</strong> + <strong>prompt transkripti</strong> + bir parametrenin 3 satırlık açıklaması. Nesnel ve denetlenebilir; önceki dönemde history teslimi motivasyon olarak kullanılmış.</li>
+<li><strong>Tek sınıf MCP HTTP sunucusu</strong> paylaş: her öğrenci kendi kimliğiyle doğrulanır (oturum bazlı kimlik bilgileri izole edilir), API anahtarı dağıtmazsın. Anahtarı asla prompt’a yapıştırma.</li>
+</ul>
+</section>
+<section id="d.-öğrenciye-söylenecek-uyarılar" class="level3">
+<h3 class="anchored" data-anchor-id="d.-öğrenciye-söylenecek-uyarılar">4d. Öğrenciye söylenecek uyarılar</h3>
+<p>LLM ajanları tekrarlanabilir değil, araç adı/parametre uydurabilir (doğrulanmış container çözümü tam bunun için var). Kural: <strong>ajan çıktısı, çalıştığını kanıtlayan bir Galaxy history olmadan ödeve girmez.</strong></p>
+<hr>
+</section>
+</section>
+<section id="evde-çalıştırma-asıl-hesap-verebilirlik-açığı" class="level2">
+<h2 class="anchored" data-anchor-id="evde-çalıştırma-asıl-hesap-verebilirlik-açığı">5. Evde Çalıştırma (asıl hesap verebilirlik açığı)</h2>
+<p>Kanıta dayalı cevap <strong>Just-in-Time Teaching (JiTT)</strong> + <strong>aralıklı geri çağırma</strong>; “lütfen materyali okuyun” değil.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 39%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parça</th>
+<th>Tasarım</th>
+<th>Kanıt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ders öncesi mikro-quiz</strong></td>
+<td>2–4 <strong>kavramsal/açık uçlu</strong> soru, ders öncesi akşam ~20:00’a kadar, düşük puanlı</td>
+<td>JiTT büyük sınıflarda; açık uçlu &gt; sadece hatırlama</td>
+</tr>
+<tr class="even">
+<td><strong>Dersi onların verisiyle aç</strong></td>
+<td>“%58’iniz Tanimoto yükselirse daha çok bileşik dedi. Bunu düzeltelim.”</td>
+<td>Döngüyü kapatır → hazırlık sonuç doğurur</td>
+</tr>
+<tr class="odd">
+<td><strong>Aralıklı geri çağırma</strong></td>
+<td>Her derste kısa birikimli quiz: 1 ders önce + 1 hafta önce + 1 ay önce</td>
+<td>Practice testing &amp; distributed practice en yüksek faydalı iki teknik (Dunlosky 2013)</td>
+</tr>
+<tr class="even">
+<td><strong>Sertifika + history</strong></td>
+<td>GTN kendi hızında tutorial’lar; teslim edilen Galaxy history’ye küçük puan</td>
+<td>GTN etkinlikleri sertifikayı ek motivasyon olarak kullanır</td>
+</tr>
+<tr class="odd">
+<td><strong>Hazırlık = ders içi görevin bileti</strong></td>
+<td>Derste takım çıktısı notlanır; sadece hazırlanan katkı verebilir</td>
+<td>Hazırlığı erdem değil, araçsal zorunluluk yapar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sürtünmeyi azalt</strong> (okumamalarının asıl nedeni): GTN İngilizce ve 3 saat. Her ders için <strong>1 sayfalık Türkçe “şunu oku, sonra şu tek soruyu cevapla”</strong>, tam bölüm bağlantılarıyla — “tutorial’ı gözden geçir” değil. <code>index.qmd</code>’de zaten yaptığın gibi Türkçe özet + İngilizce orijinal linki.</p>
+<hr>
+</section>
+<section id="quarto-slaytlarını-daha-az-donuk-yapma" class="level2">
+<h2 class="anchored" data-anchor-id="quarto-slaytlarını-daha-az-donuk-yapma">6. Quarto Slaytlarını Daha Az Donuk Yapma</h2>
+<p>Mevcut <code>_quarto.yml</code> <code>format: html</code> (web sitesi) — dışa vermek için iyi, projeksiyonda zayıf. Seçenekler:</p>
+<ul>
+<li><strong>Dersi <code>format: revealjs</code>’e çevir</strong> (hâlâ Quarto, hâlâ senin Markdown’ın) projeksiyon için; web sitesini çalışma için koru. Aynı kaynak, profil (<code>_quarto.yml</code> <code>profile:</code>) ile — içerik tekrarı yok.</li>
+<li><strong>Kural: her slayt = bir görsel + bir soru + bir QR.</strong> Metin duvarı slaytları hayatta kalmaz.</li>
+<li>PNG yerine <strong>etkileşimli</strong> görseller göm:
+<ul>
+<li>2brc protein–ligand için <code>3Dmol.js</code> / <code>Mol*</code> (canlı döndür, bağlanma cebini göster)</li>
+<li>Docking skoru dağılımları için <code>plotly</code> (post-processing adımı canlı grafik olur)</li>
+<li>Varyant/ATAC için <code>igv.js</code>, yolaklar için <code>Cytoscape.js</code> (DEG→GO/KEGG)</li>
+</ul></li>
+<li>Her dersin omurga görseli olarak Galaxy’nin <strong>dışa aktarılmış workflow diyagramını</strong> kullan; hangi adımda olduğunu işaretle.</li>
+<li>“Tahmin” sorusunu açıklama slaytı yap — sitendeki histogram iframe olarak gömülebilir.</li>
+</ul>
+<hr>
+</section>
+<section id="somut-100-dakikalık-ders-planı-proteinligand-docking" class="level2">
+<h2 class="anchored" data-anchor-id="somut-100-dakikalık-ders-planı-proteinligand-docking">7. Somut 100 Dakikalık Ders Planı (protein–ligand docking)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 26%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dakika</th>
+<th>Beat</th>
+<th>Mekanik</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–5</td>
+<td>Önceki dersin <strong>muddiest point</strong>’i + ön quiz istatistikleri</td>
+<td>Döngü kapatma</td>
+</tr>
+<tr class="even">
+<td>5–12</td>
+<td>Docking nedir (görsel: protein + ligand, 3Dmol)</td>
+<td>POE: “nereye bağlanır?”</td>
+</tr>
+<tr class="odd">
+<td>12–20</td>
+<td>Klinik kanca: Hsp90 &amp; kanser, GTN arka planı</td>
+<td>Değer/motivasyon</td>
+</tr>
+<tr class="even">
+<td>20–30</td>
+<td>Demo: Get PDB <code>2brc</code>, ATOM/HETATM incele</td>
+<td>Oyla: protein mi ligand mı satırları</td>
+</tr>
+<tr class="odd">
+<td>30–35</td>
+<td><strong>Mola</strong>: grep adımı için düşün-eşleş-paylaş</td>
+<td>5 dk sıfırlama</td>
+</tr>
+<tr class="even">
+<td>35–50</td>
+<td>Grep → MOL; adımların “defteri”</td>
+<td>Her grep için oyla</td>
+</tr>
+<tr class="odd">
+<td>50–55</td>
+<td>Ara / esneme</td>
+<td>zorunlu</td>
+</tr>
+<tr class="even">
+<td>55–70</td>
+<td>Bileşik kütüphanesi: ChEMBL benzerlik</td>
+<td>Tanimoto yönünü oyla; çalıştır; boş çıktı arızasını tartış</td>
+</tr>
+<tr class="odd">
+<td>70–80</td>
+<td><strong>Ekranda ajan</strong>: prompt → aracı tahmin et → doğrula</td>
+<td>AI foil</td>
+</tr>
+<tr class="even">
+<td>80–90</td>
+<td>Docking çalıştır + skor yorumu</td>
+<td>Oyla: düşük enerji = ?</td>
+</tr>
+<tr class="odd">
+<td>90–95</td>
+<td>Post-processing grafik</td>
+<td>Canlı plotly</td>
+</tr>
+<tr class="even">
+<td>95–100</td>
+<td><strong>Çıkış bileti</strong></td>
+<td>Muddiest point + “evde deneyeceğim tek şey”</td>
+</tr>
+</tbody>
+</table>
+<p>Beş zorunlu cevap, iki sıfırlama, bir notlanan çıktı. Karşılaştır: 100 dk tıklama izlemek.</p>
+<hr>
+</section>
+<section id="haftalık-devreye-alma-hepsini-bir-anda-yapma" class="level2">
+<h2 class="anchored" data-anchor-id="haftalık-devreye-alma-hepsini-bir-anda-yapma">8. 3 Haftalık Devreye Alma (hepsini bir anda yapma)</h2>
+<ol type="1">
+<li><strong>Hafta 1</strong> — sıfır yazılım: <strong>parmak/ABCD kartı</strong> ile POE oylaması, bekleme süreli cold call, çıkış bileti. Ölç: kaç kişi cevaplıyor.</li>
+<li><strong>Hafta 2</strong> — bir anket için ücretsiz Slido/Mentimeter + bir sonraki dersi ön quiz sonuçlarıyla aç; JiTT ön quizini başlat.</li>
+<li><strong>Hafta 3</strong> — Vercel konsolunu devreye al (MCQ + kapı + hız puanı); çıkış bileti ve not CSV dışa aktarımı ekle.</li>
+<li><strong>Hafta 4+</strong> — “ekranda ajan” segmentini ekle; öğrenci history teslimlerini ekle; takım modu ekle.</li>
+</ol>
+<p><strong>Takip edilecek metrikler</strong> (quiz/yoklama zaten var): anket başına cevaplayan yüzdesi, ön quiz tamamlama, yoklama, quiz farkları. Önce katılım/etkileşim artışı beklenir; sınav kazanımı etkinlikler derse sıkı bağlandığında gelir (cevap sistemlerinin test skoruna etkisi literatürde karışık).</p>
+<hr>
+</section>
+<section id="riskler-dürüst-uyarılar" class="level2">
+<h2 class="anchored" data-anchor-id="riskler-dürüst-uyarılar">9. Riskler / dürüst uyarılar</h2>
+<ul>
+<li><strong>Öğrenme hissi düşüşü</strong>: öğrenciler yeni formatı başta daha düşük puanlayabilir. Eforun neden daha zor hissettirdiğini açıkla (Deslauriers) — yoksa tepki alıp eski hâle dönersin.</li>
+<li><strong>Liderlik tabloları</strong>: not üzerindeki etkileri karışık; takım/anonim çerçeve kullan, riski küçük tut, düşük performanslıları alenen sıralama.</li>
+<li><strong>Derste AI ajanları</strong>: halüsinasyon ve tekrarlanamazlık gerçek. Her zaman kanıt olarak Galaxy history şart; ajanı eleştirilecek <em>foil</em> olarak çerçevele.</li>
+<li><strong>KVKK</strong>: canlı anket cevap toplar; amacı/saklamayı belgele veya takma kimlik kullan.</li>
+<li><strong>Sıkışık salon</strong>: cold call işler ama rutin, sıcak olmalı; pas geçmeye izin ver ve 3–5 sn bekle — sürprizler kaygı yaratır.</li>
+</ul>
+<hr>
+</section>
+<section id="kaynaklar" class="level2">
+<h2 class="anchored" data-anchor-id="kaynaklar">10. Kaynaklar</h2>
+<ul>
+<li>Freeman et al.&nbsp;2014, PNAS — aktif öğrenme meta-analizi. https://www.pnas.org/doi/10.1073/pnas.1319030111</li>
+<li>Deslauriers et al.&nbsp;2019, PNAS — gerçek öğrenme vs.&nbsp;öğrenme hissi. https://www.pnas.org/doi/10.1073/pnas.1821936116</li>
+<li>Dunlosky et al.&nbsp;2013 — retrieval practice &amp; distributed practice.</li>
+<li>GTN Train-the-Trainers — öğrenme ilkeleri / motivasyon (değer, öz-yeterlik, destek). https://training.galaxyproject.org/training-material/topics/teaching/</li>
+<li>Galaxy MCP sunucusu — <code>uvx galaxy-mcp</code>, <code>GALAXY_URL</code>/<code>GALAXY_API_KEY</code>, çok kullanıcılı OAuth HTTP. https://github.com/galaxyproject/galaxy-mcp</li>
+<li>OpenCode MCP yapılandırması — <code>mcp</code> bloğu, masaüstü config yolları. https://opencode.ai/docs/</li>
+<li>Dersin Galaxy tutorial’ı — Protein–ligand docking. https://training.galaxyproject.org/training-material/topics/computational-chemistry/tutorials/cheminformatics/tutorial.html (Question/Solution kutuları oylamaya hazır; ChEMBL boş çıktı uyarısına dikkat.)</li>
+</ul>
+<hr>
+</section>
+<section id="sıradaki-somut-adımlar" class="level2">
+<h2 class="anchored" data-anchor-id="sıradaki-somut-adımlar">11. Sıradaki Somut Adımlar</h2>
+<ul>
+<li><ol type="a">
+<li><code>revealjs</code> Quarto profili + yeniden kullanılabilir “görsel + soru + QR” slayt şablonu iskeleti.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Vercel canlı konsol MVP’si (Next.js + Supabase) — kapı/histogram/liderlik tablosu — bu repoda.</li>
+</ol></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

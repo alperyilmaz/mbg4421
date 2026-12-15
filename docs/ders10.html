@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.29">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -11,10 +11,16 @@
 
 <title>Metagenomik – MBG4421 Biyoinformatik</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,14 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-0815c480559380816a4d1ea211a47e91.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ceb87f2b94b635c55b94d50138d8665d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-076918ad3938a93c4b6b00e33e86c294.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,19 +80,18 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">MBG4421 Biyoinformatik</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -106,6 +112,7 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -114,18 +121,66 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#metagenom-analizi" id="toc-metagenom-analizi" class="nav-link active" data-scroll-target="#metagenom-analizi">Metagenom analizi</a></li>
-  <li><a href="#ribosome-ve-16s-rrna" id="toc-ribosome-ve-16s-rrna" class="nav-link" data-scroll-target="#ribosome-ve-16s-rrna">Ribosome ve 16S rRNA</a></li>
+  <li><a href="#kaynaklar" id="toc-kaynaklar" class="nav-link active" data-scroll-target="#kaynaklar">Kaynaklar</a></li>
+  <li><a href="#mikrobiyom-analizine-giriş" id="toc-mikrobiyom-analizine-giriş" class="nav-link" data-scroll-target="#mikrobiyom-analizine-giriş">Mikrobiyom Analizine Giriş</a>
+  <ul class="collapse">
+  <li><a href="#mikrobiyom-analizi" id="toc-mikrobiyom-analizi" class="nav-link" data-scroll-target="#mikrobiyom-analizi">Mikrobiyom analizi</a></li>
+  <li><a href="#mikrobiyom-neden-çalışılır" id="toc-mikrobiyom-neden-çalışılır" class="nav-link" data-scroll-target="#mikrobiyom-neden-çalışılır">Mikrobiyom neden çalışılır?</a>
+  <ul class="collapse">
+  <li><a href="#sağlık-araştırmaları" id="toc-sağlık-araştırmaları" class="nav-link" data-scroll-target="#sağlık-araştırmaları">Sağlık araştırmaları</a></li>
+  <li><a href="#çevre-çalışmaları" id="toc-çevre-çalışmaları" class="nav-link" data-scroll-target="#çevre-çalışmaları">Çevre çalışmaları</a></li>
+  </ul></li>
+  <li><a href="#mikrobiyom-analizi-türleri" id="toc-mikrobiyom-analizi-türleri" class="nav-link" data-scroll-target="#mikrobiyom-analizi-türleri">Mikrobiyom analizi türleri</a></li>
+  <li><a href="#shotgun-vs.-amplikon" id="toc-shotgun-vs.-amplikon" class="nav-link" data-scroll-target="#shotgun-vs.-amplikon">Shotgun vs.&nbsp;Amplikon</a></li>
+  <li><a href="#amplikon-dizileme" id="toc-amplikon-dizileme" class="nav-link" data-scroll-target="#amplikon-dizileme">Amplikon dizileme</a>
+  <ul class="collapse">
+  <li><a href="#s-rrna-geni" id="toc-s-rrna-geni" class="nav-link" data-scroll-target="#s-rrna-geni">16S rRNA geni</a></li>
+  <li><a href="#avantajlar-ve-dezavantajlar" id="toc-avantajlar-ve-dezavantajlar" class="nav-link" data-scroll-target="#avantajlar-ve-dezavantajlar">Avantajlar ve dezavantajlar</a></li>
+  </ul></li>
+  <li><a href="#shotgun-metagenomik" id="toc-shotgun-metagenomik" class="nav-link" data-scroll-target="#shotgun-metagenomik">Shotgun metagenomik</a></li>
+  <li><a href="#uçtan-uca-süreç" id="toc-uçtan-uca-süreç" class="nav-link" data-scroll-target="#uçtan-uca-süreç">Uçtan uca süreç</a></li>
+  <li><a href="#biyoinformatik" id="toc-biyoinformatik" class="nav-link" data-scroll-target="#biyoinformatik">Biyoinformatik</a></li>
+  <li><a href="#analiz-akışları" id="toc-analiz-akışları" class="nav-link" data-scroll-target="#analiz-akışları">Analiz akışları</a></li>
+  <li><a href="#ön-işleme-pre-processing" id="toc-ön-işleme-pre-processing" class="nav-link" data-scroll-target="#ön-işleme-pre-processing">Ön işleme (pre-processing)</a></li>
+  <li><a href="#otu-kümeleme-gürültü-giderme-denoising" id="toc-otu-kümeleme-gürültü-giderme-denoising" class="nav-link" data-scroll-target="#otu-kümeleme-gürültü-giderme-denoising">OTU kümeleme / Gürültü giderme (denoising)</a></li>
+  <li><a href="#kimera-uzaklaştırma" id="toc-kimera-uzaklaştırma" class="nav-link" data-scroll-target="#kimera-uzaklaştırma">Kimera uzaklaştırma</a></li>
+  <li><a href="#işaretleyici-marker-veritabanında-arama-ve-taksonomi-ataması" id="toc-işaretleyici-marker-veritabanında-arama-ve-taksonomi-ataması" class="nav-link" data-scroll-target="#işaretleyici-marker-veritabanında-arama-ve-taksonomi-ataması">İşaretleyici (marker) veritabanında arama ve taksonomi ataması</a></li>
+  <li><a href="#işlevsel-veritabanında-arama" id="toc-işlevsel-veritabanında-arama" class="nav-link" data-scroll-target="#işlevsel-veritabanında-arama">İşlevsel veritabanında arama</a></li>
+  <li><a href="#sonuçlar-otu-tablosu" id="toc-sonuçlar-otu-tablosu" class="nav-link" data-scroll-target="#sonuçlar-otu-tablosu">Sonuçlar: OTU tablosu</a></li>
+  <li><a href="#sonuçlar-görselleştirme" id="toc-sonuçlar-görselleştirme" class="nav-link" data-scroll-target="#sonuçlar-görselleştirme">Sonuçlar: Görselleştirme</a>
+  <ul class="collapse">
+  <li><a href="#krona" id="toc-krona" class="nav-link" data-scroll-target="#krona">Krona</a></li>
+  <li><a href="#phinch" id="toc-phinch" class="nav-link" data-scroll-target="#phinch">Phinch</a></li>
+  </ul></li>
+  <li><a href="#diferansiyel-analizler" id="toc-diferansiyel-analizler" class="nav-link" data-scroll-target="#diferansiyel-analizler">Diferansiyel analizler</a></li>
+  <li><a href="#çeşitlilik-diversity" id="toc-çeşitlilik-diversity" class="nav-link" data-scroll-target="#çeşitlilik-diversity">Çeşitlilik (diversity)</a></li>
+  <li><a href="#birleştirme-assembly" id="toc-birleştirme-assembly" class="nav-link" data-scroll-target="#birleştirme-assembly">Birleştirme (assembly)</a></li>
+  <li><a href="#gruplama-binning" id="toc-gruplama-binning" class="nav-link" data-scroll-target="#gruplama-binning">Gruplama (binning)</a></li>
+  </ul></li>
+  <li><a href="#amplikon-analizi-16s-dada2" id="toc-amplikon-analizi-16s-dada2" class="nav-link" data-scroll-target="#amplikon-analizi-16s-dada2">Amplikon analizi (16S, DADA2)</a>
+  <ul class="collapse">
   <li><a href="#çalışma" id="toc-çalışma" class="nav-link" data-scroll-target="#çalışma">Çalışma</a></li>
+  <li><a href="#dada2-analiz-adımları" id="toc-dada2-analiz-adımları" class="nav-link" data-scroll-target="#dada2-analiz-adımları">DADA2 analiz adımları</a></li>
+  <li><a href="#sonuçlar" id="toc-sonuçlar" class="nav-link" data-scroll-target="#sonuçlar">Sonuçlar</a>
+  <ul class="collapse">
+  <li><a href="#okuma-kalitesi" id="toc-okuma-kalitesi" class="nav-link" data-scroll-target="#okuma-kalitesi">Okuma kalitesi</a></li>
+  <li><a href="#hata-modeli" id="toc-hata-modeli" class="nav-link" data-scroll-target="#hata-modeli">Hata modeli</a></li>
+  <li><a href="#alfa-çeşitliliği" id="toc-alfa-çeşitliliği" class="nav-link" data-scroll-target="#alfa-çeşitliliği">Alfa çeşitliliği</a></li>
+  <li><a href="#ordinasyon-beta-çeşitliliği" id="toc-ordinasyon-beta-çeşitliliği" class="nav-link" data-scroll-target="#ordinasyon-beta-çeşitliliği">Ordinasyon (beta çeşitliliği)</a></li>
+  <li><a href="#aile-düzeyinde-bolluk" id="toc-aile-düzeyinde-bolluk" class="nav-link" data-scroll-target="#aile-düzeyinde-bolluk">Aile düzeyinde bolluk</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#shotgun-metagenomik-taksonomik-profilleme-uygulama" id="toc-shotgun-metagenomik-taksonomik-profilleme-uygulama" class="nav-link" data-scroll-target="#shotgun-metagenomik-taksonomik-profilleme-uygulama">Shotgun metagenomik: Taksonomik profilleme (uygulama)</a></li>
+  <li><a href="#özet-amplikon-vs.-shotgun" id="toc-özet-amplikon-vs.-shotgun" class="nav-link" data-scroll-target="#özet-amplikon-vs.-shotgun">Özet: Amplikon vs.&nbsp;Shotgun</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -159,20 +214,652 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="metagenom-analizi" class="level2">
-<h2 class="anchored" data-anchor-id="metagenom-analizi">Metagenom analizi</h2>
-<p>Bu çalışma “<a href="https://training.galaxyproject.org/training-material/topics/microbiome/tutorials/mothur-miseq-sop-short/tutorial.html">16S Microbial Analysis with mothur (short)</a>” başlıklı materyalden alınmıştır. Normalde bu çalışma adımları uzun zaman aldığından, biz <strong>kısaltılmış</strong> versiyonunu inceleyeceğiz. Dilerseniz uzun hali de <a href="https://training.galaxyproject.org/training-material/topics/microbiome/tutorials/mothur-miseq-sop/tutorial.html">bu linkte</a> mevcut.</p>
+<section id="kaynaklar" class="level2">
+<h2 class="anchored" data-anchor-id="kaynaklar">Kaynaklar</h2>
+<p>Bu dersin içeriği Galaxy Training Network (GTN) materyallerinden derlenmiştir:</p>
+<ul>
+<li>Sunum: <a href="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/introduction/slides.html#1">Introduction to Microbiome Analysis</a></li>
+<li>Uygulama (shotgun): <a href="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/taxonomic-profiling/tutorial.html">Taxonomic Profiling and Visualization of Metagenomic Data</a></li>
+<li>Uygulama (amplikon): <a href="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/tutorial.html">Building an amplicon sequence variant (ASV) table from 16S data using DADA2</a></li>
+</ul>
+<p>Derste ilk olarak sunumun içeriğini inceleyeceğiz, ardından amplikon (16S) analizinin sonuçlarına göz atacağız ve son olarak shotgun metagenomik verisi ile taksonomik profilleme uygulamasını Galaxy’de yapacağız.</p>
 </section>
-<section id="ribosome-ve-16s-rrna" class="level2">
-<h2 class="anchored" data-anchor-id="ribosome-ve-16s-rrna">Ribosome ve 16S rRNA</h2>
-<p><img src="images/16S_gene_1734416506.png" class="img-fluid"></p>
-<p><img src="images/16S_variableregions_1734416584.jpg" class="img-fluid"></p>
+<section id="mikrobiyom-analizine-giriş" class="level1">
+<h1>Mikrobiyom Analizine Giriş</h1>
+<section id="mikrobiyom-analizi" class="level2">
+<h2 class="anchored" data-anchor-id="mikrobiyom-analizi">Mikrobiyom analizi</h2>
+<p>Mikrobiyom analizi, belirli bir ortamda (insan vücudu, toprak, su veya başka herhangi bir habitat) bulunan mikroorganizma topluluğunun incelenmesidir. Amaç, bu mikrobiyal toplulukların <strong>kompozisyonunu</strong>, <strong>çeşitliliğini</strong> ve <strong>işlevlerini</strong> anlamaktır.</p>
+<p>Bu bölümde şu konulara değineceğiz:</p>
+<ul>
+<li>Mikrobiyom neden çalışılır?</li>
+<li>İki farklı yaklaşım
+<ul>
+<li>Amplikon dizileme</li>
+<li>Shotgun dizileme</li>
+</ul></li>
+<li>Analiz akışları (pipeline)</li>
+<li>Görselleştirme seçenekleri</li>
+</ul>
+<p>Mikrobiyomu çalışmak önemlidir çünkü sindirim, bağışıklık ve hastalıklara yatkınlık üzerinden insan sağlığında kritik rol oynar. Toprak ve bitki mikrobiyomları hakkındaki bilgiler tarım verimliliğinin ve çevresel sürdürülebilirliğin iyileştirilmesine katkı sağlar. Ayrıca mikrobiyom araştırmaları yeni tedavilerin, tanı yöntemlerinin ve biyoteknolojik uygulamaların geliştirilmesine yol açabilir. DNA tabanlı mikrobiyom analizi temel olarak iki tekniğe dayanır: <strong>amplikon dizileme</strong> ve <strong>shotgun dizileme</strong>. Her iki yöntem de dizi verisinin işlenmesi ve yorumlanması için gelişmiş analiz akışları gerektirir.</p>
+</section>
+<section id="mikrobiyom-neden-çalışılır" class="level2">
+<h2 class="anchored" data-anchor-id="mikrobiyom-neden-çalışılır">Mikrobiyom neden çalışılır?</h2>
+<section id="sağlık-araştırmaları" class="level3">
+<h3 class="anchored" data-anchor-id="sağlık-araştırmaları">Sağlık araştırmaları</h3>
+<ul>
+<li>İnsan vücudu mikroorganizmalarla doludur</li>
+<li>Deri, bağırsak, ağız boşluğu, burun boşluğu, gözler, …</li>
+<li>Sağlığı, ilaç etkinliğini vb. etkiler</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/human_microbiome.png" class="img-fluid figure-img"></p>
+<figcaption>İnsan vücudunun farklı bölgelerindeki bakteri dağılımları</figcaption>
+</figure>
+</div>
+<p>Mikrobiyom bazen <strong>ikinci genomumuz</strong> olarak adlandırılır:</p>
+<ul>
+<li>Bizim hücrelerimizden ~10 kat daha fazla hücre</li>
+<li>Bizim genlerimizden ~100 kat daha fazla gen</li>
+<li>Binlerce farklı tür</li>
+</ul>
+<p>“İkinci genom” terimi, insan vücudunun içinde ve üzerinde bulunan, insan genlerinden yaklaşık 100’e 1 oranında daha fazla olan mikrobiyal genlerin tümünü ifade eder. Bu mikrobiyal genetik materyal sindirim, bağışıklık ve hatta ruh sağlığı gibi birçok fizyolojik süreçte önemli rol oynar ve genel genetik yapımızın ve sağlığımızın ayrılmaz bir parçasıdır.</p>
+</section>
+<section id="çevre-çalışmaları" class="level3">
+<h3 class="anchored" data-anchor-id="çevre-çalışmaları">Çevre çalışmaları</h3>
+<ul>
+<li>Topraktaki mikroplar bitkileri ve hayvanları etkiler</li>
+<li>Tarımın iyileştirilmesi</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/environmentalstudies.png" class="img-fluid figure-img"></p>
+<figcaption>Rizodepozisyon: ağaç güneş ışığı ve CO<sub>2</sub>’yi bağlanmış karbona dönüştürür ve bu karbon toprak mikroplarına besin olur</figcaption>
+</figure>
+</div>
+<p>Çevre çalışmalarında mikrobiyom; toprak, su ve bitkiler gibi farklı ortamlarda yaşayan çeşitli mikroorganizma topluluklarını ifade eder. Bu topluluklar besin döngüsü, toprak verimliliği, kirleticilerin parçalanması ve bitki sağlığı gibi ekosistem işlevleri için kritiktir; dolayısıyla çevresel dengenin ve sürdürülebilirliğin korunmasında hayati rol oynarlar.</p>
+</section>
+</section>
+<section id="mikrobiyom-analizi-türleri" class="level2">
+<h2 class="anchored" data-anchor-id="mikrobiyom-analizi-türleri">Mikrobiyom analizi türleri</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/Experimental-workflows-for-mainstream-omics-analysis-types-Arrow-colours-indicate-omics.png" class="img-fluid figure-img"></p>
+<figcaption>Yaygın omik analiz türleri için deneysel iş akışları</figcaption>
+</figure>
+</div>
+<p><a href="https://doi.org/10.1039/D3MO00089C">kaynak: 10.1039/D3MO00089C</a></p>
+<p>Meta-omik, mikrobiyal toplulukların farklı yönlerini bütünleşik biçimde inceleyen, yüksek verimli teknikler bütünüdür:</p>
+<ul>
+<li><strong>Metagenomik</strong>: Mikrobiyal topluluktaki tüm genetik materyalin dizilenmesi; mikroorganizmaların çeşitliliği, kompozisyonu ve potansiyel işlevleri hakkında bilgi verir.</li>
+<li><strong>Metatranskriptomik</strong>: RNA transkriptlerini inceleyerek gen ifadesini ve mikropların çevresel değişikliklere verdiği yanıtları değerlendirir.</li>
+<li><strong>Metametabolomik</strong>: Mikrobiyal metabolizma sonucu üretilen küçük molekülleri analiz ederek metabolik aktiviteleri ve etkileşimleri anlamaya çalışır.</li>
+<li><strong>Metaproteomik</strong>: Mikrobiyal proteinleri inceleyerek bunların rollerini, ifade düzeylerini ve etkileşimlerini ortaya koyar.</li>
+<li><strong>Amplikon dizileme</strong>: Daha hedefli bir yaklaşımdır; mikrobiyal çeşitliliği ve bolluğu belirlemek için belirli genetik bölgeler dizilenir.</li>
+</ul>
+</section>
+<section id="shotgun-vs.-amplikon" class="level2">
+<h2 class="anchored" data-anchor-id="shotgun-vs.-amplikon">Shotgun vs.&nbsp;Amplikon</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/puzzles-shotgun.png" class="img-fluid figure-img"></p>
+<figcaption>Shotgun dizileme yaklaşımını gösteren yapboz</figcaption>
+</figure>
+</div>
+<p><strong>Shotgun dizileme</strong></p>
+<ul>
+<li>Tüm DNA dizilenir</li>
+<li>Daha fazla bilgi</li>
+<li>Daha yüksek karmaşıklık</li>
+<li>Daha yüksek maliyet</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/puzzles-amplicon.png" class="img-fluid figure-img"></p>
+<figcaption>Amplikon dizileme yaklaşımını gösteren yapboz</figcaption>
+</figure>
+</div>
+<p><strong>Amplikon dizileme</strong></p>
+<ul>
+<li>Sadece belirli bir gen dizilenir</li>
+<li>İşlevsel bilgi yok</li>
+<li>Analizi daha az karmaşık</li>
+<li>Daha ucuz</li>
+</ul>
+</div>
+</div>
+<p>Shotgun dizileme örnekteki tüm genetik materyali analiz eder; mikrobiyal topluluğun yapısı ve işlevi hakkında kapsamlı ve ayrıntılı bilgi sağlar, ancak karmaşık ve pahalıdır. Amplikon dizileme ise 16S rRNA geni gibi mikrobiyal DNA’nın belirli bölgelerini hedefler; mikrobiyal toplulukların profilini çıkarmak için uygun maliyetli ve daha basit bir yöntemdir, fakat ayrıntılı işlevsel bilgi vermez ve amplifikasyon yanlılığına (bias) açıktır. Shotgun dizileme ayrıntılı metabolik ve işlevsel çalışmalar için idealken, amplikon dizileme mikrobiyal kompozisyon ve çeşitliliğin belirlenmesi için uygundur.</p>
+</section>
+<section id="amplikon-dizileme" class="level2">
+<h2 class="anchored" data-anchor-id="amplikon-dizileme">Amplikon dizileme</h2>
+<ul>
+<li>Hedefli yaklaşım: ör. 16S (bakteriler), 18S (ökaryotlar), ITS (mantarlar)</li>
+<li>Belirli bir taksonomik grubun geni amplifiye edilir, yani konak (host) veya çevre DNA’sı dizilenmez</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/16S_gene_1734416506.png" class="img-fluid figure-img"></p>
+<figcaption>E. coli ribozomu ve 16S rRNA yapısı</figcaption>
+</figure>
+</div>
+<p><a href="https://galaxyproject.github.io/training-material/topics/microbiome/images/16S_gene.png">kaynak</a></p>
+<p>Amplikon dizileme, mikrobiyal toplulukları tanımlamak ve analiz etmek için belirli genetik bölgelerin dizilenmesine odaklanan hedefli bir yaklaşımdır. Bakteriler için genellikle 16S rRNA geni, ökaryotlar için 18S rRNA geni, mantarlar için ise ITS bölgesi hedeflenir. Bu genetik işaretleyicilerin amplifiye edilip dizilenmesi, mikrobiyal kompozisyon ve çeşitliliğin verimli ve uygun maliyetli şekilde belirlenmesini sağlar.</p>
+<section id="s-rrna-geni" class="level3">
+<h3 class="anchored" data-anchor-id="s-rrna-geni">16S rRNA geni</h3>
+<ul>
+<li>Yüksek oranda korunmuş bir gen: tüm bakterilerde kolayca hedeflenebilir</li>
+<li>Değişken (variable, V) bölgeler içerir: cinsler (genus) arasında ayrım yapılabilir</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/16S_variableregions_1734416584.jpg" class="img-fluid figure-img"></p>
+<figcaption>16S rRNA genindeki değişken bölgeler (V1-V9)</figcaption>
+</figure>
+</div>
 <p><a href="https://training.galaxyproject.org/training-material/topics/microbiome/images/16S_variableregions.jpg">kaynak</a></p>
+<p>16S rRNA geni hem korunmuş hem de değişken bölgelerden oluşur. Korunmuş bölgeler farklı bakteri türleri arasında oldukça benzerdir ve dizileme için kullanılan primerlere bağlanma noktaları sağlar. Değişken (V) bölgeler ise daha çeşitlidir ve türlere özgüdür; bu sayede örnekteki bakteriler birbirinden ayırt edilip tanımlanabilir. Bu V bölgelerinin dizilenmesi, bakteri topluluğunun profilinin çıkarılmasını ve kompozisyonunun anlaşılmasını sağlar.</p>
+<blockquote class="blockquote">
+<p><strong>Tartışma (bonus):</strong> Bir 16S taramasında neden mitokondri ve kloroplast dizileri de çıkar?</p>
+</blockquote>
+<!-- İpucu: endosimbiyotik köken; mitokondri ve kloroplastların kendi bakteri tipi 16S rRNA genleri vardır ve primerler onları da amplifiye eder. -->
 </section>
+<section id="avantajlar-ve-dezavantajlar" class="level3">
+<h3 class="anchored" data-anchor-id="avantajlar-ve-dezavantajlar">Avantajlar ve dezavantajlar</h3>
+<ul>
+<li>Avantajlar
+<ul>
+<li>Oturmuş (well-established) bir yöntem</li>
+<li>Ucuz (örnek başına ~50-100 $)</li>
+</ul></li>
+<li>Dezavantajlar
+<ul>
+<li>V bölgesi seçimi sonuçları etkileyebilir (bias)</li>
+<li>Çok iyi korunmuş bir gene dayandığı için tür ve suş (strain) düzeyinde ayrım yapmak zordur</li>
+</ul></li>
+</ul>
+<p>Amplikon dizileme uygun maliyetli ve diğer yöntemlere göre daha basittir; belirli genetik bölgelere odaklandığı için rutin çalışmalarda kolayca uygulanabilir ve analizi görece kolaydır. Ancak yalnızca hedeflenen bölge hakkında bilgi verdiği için bazı mikrobiyal çeşitliliği ve işlevsel bilgiyi kaçırabilir. Ayrıca amplifikasyon yanlılığı oluşturabilir ve yakın akraba türleri veya suşları etkili şekilde ayırt edemeyebilir.</p>
+</section>
+</section>
+<section id="shotgun-metagenomik" class="level2">
+<h2 class="anchored" data-anchor-id="shotgun-metagenomik">Shotgun metagenomik</h2>
+<ul>
+<li><p>Amaç “tüm” metagenomu dizilemektir</p></li>
+<li><p>Avantajlar:</p>
+<ul>
+<li>Amplikon primer setinden kaynaklanan yanlılık yoktur</li>
+<li>Amplikonun korunmuşluk derecesiyle sınırlı değildir</li>
+<li>İşlevsel bilgi de sağlayabilir</li>
+</ul></li>
+<li><p>Dezavantajlar:</p>
+<ul>
+<li>Çevresel kontaminasyon (konak DNA’sı dahil)</li>
+<li>Daha pahalı (örnek başına 1000 $ ve üzeri)</li>
+<li>Karmaşık veri analizi
+<ul>
+<li>Yüksek performanslı hesaplama, yüksek bellek ve işlem kapasitesi gerektirir</li>
+</ul></li>
+</ul></li>
+</ul>
+<p>Shotgun metagenomik, belirli bölgelere odaklanmak yerine örnekteki tüm genetik materyali dizileyerek mikrobiyal toplulukları analiz eden kapsamlı bir yaklaşımdır. Bu teknikte örnekteki tüm DNA parçalanır, parçalar dizilenir ve ardından hesaplamalı araçlarla birleştirilip (assembly) analiz edilir. Bakteriler, arkeler, virüsler ve ökaryotlar dahil olmak üzere tüm mikroorganizmaların genetik yapısını yakalayarak mikrobiyal toplulukların çeşitliliği, kompozisyonu ve işlevsel potansiyeli hakkında ayrıntılı bilgi sağlar. Hedefli dizileme yaklaşımlarına göre daha karmaşık ve maliyetlidir. Ayrıca konak DNA’sı kontaminasyonu verinin yorumlanmasını zorlaştırabilir.</p>
+<blockquote class="blockquote">
+<p><strong>Tartışma 1 — Shotgun’a neden para verelim?</strong> 16S çok daha ucuzsa, shotgun bize 16S’in veremeyeceği neyi sağlar?</p>
+</blockquote>
+<!-- İpucu: işlevsel bilgi, virüsler ve mantarlar, suş düzeyinde çözünürlük. -->
+</section>
+<section id="uçtan-uca-süreç" class="level2">
+<h2 class="anchored" data-anchor-id="uçtan-uca-süreç">Uçtan uca süreç</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/16S_end-to-end.png" class="img-fluid figure-img"></p>
+<figcaption>Örnek alma (burun) → DNA izolasyonu → amplifikasyon → yeni nesil dizileme → biyoinformatik</figcaption>
+</figure>
+</div>
+<p><strong>Bu süreçteki her adım sonuçları ciddi şekilde etkileyebilir.</strong></p>
+<ul>
+<li><strong>Örnek alma</strong> yöntemleri yanlılık veya kontaminasyona yol açarak mikrobiyal temsiliyetin doğruluğunu etkileyebilir.</li>
+<li><strong>DNA izolasyonu</strong> sırasında protokollerdeki veya verimlilikteki farklılıklar elde edilen genetik materyalin miktarını ve kalitesini değiştirebilir.</li>
+<li><strong>Dizileme</strong> teknolojileri ve bunlara bağlı hatalar veriye gürültü ekleyebilir veya boşluklara neden olabilir.</li>
+<li><strong>Veri işleme</strong> (assembly ve anotasyon dahil) hesaplamalı araçlara ve veritabanlarına dayanır; bunlar mikrobiyal çeşitlilik ve işlevlerin yorumlanmasını etkileyebilir.</li>
+<li>Son olarak sonuçların bütünleştirilmesi ve analizi, kullanılan algoritmalar ve referans veritabanlarının kalitesinden etkilenir.</li>
+</ul>
+<p>Güvenilir ve tekrarlanabilir sonuçlar için bu adımların her biri dikkatle kontrol edilmeli ve standartlaştırılmalıdır.</p>
+</section>
+<section id="biyoinformatik" class="level2">
+<h2 class="anchored" data-anchor-id="biyoinformatik">Biyoinformatik</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/so_much_data.png" class="img-fluid figure-img"></p>
+<figcaption>NGS verisi içinde boğulan adam karikatürü</figcaption>
+</figure>
+</div>
+<pre><code>Roche 454 GS:    ~ 100.000 okuma
+Illumina MiSeq:  ~ 25.000.000 okuma
+Shotgun:         ~ ? okuma</code></pre>
+<p>Metagenomikte “NGS verisinde boğulmak”, yeni nesil dizileme teknolojilerinin ürettiği muazzam veri hacmini ifade eder. NGS, karmaşık mikrobiyal topluluklardan tek bir deneyde çok büyük miktarda okuma üretebilir; bu da verinin yönetilmesi, işlenmesi ve yorumlanmasında zorluklar doğurur. Bu büyük veriyi düzenlemek ciddi hesaplama kaynakları gerektirir; analiz ise kalite kontrol, okumaların birleştirilmesi, taksonomik sınıflandırma ve işlevsel anotasyon gibi adımları içerir. Bu kadar kapsamlı veriden anlamlı biyolojik sonuçlar çıkarmak, gürültü ve hataları yönetebilecek ve bulguların güvenilir ve tekrarlanabilir olmasını sağlayabilecek ileri düzey biyoinformatik uzmanlığı gerektirir.</p>
+</section>
+<section id="analiz-akışları" class="level2">
+<h2 class="anchored" data-anchor-id="analiz-akışları">Analiz akışları</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/metagenomics_pipeline.png" class="img-fluid figure-img"></p>
+<figcaption>Amplikon ve shotgun analiz akışlarının karşılaştırması. Amplikon akışı topluluk yapısının görselleştirilmesine, shotgun akışı ise topluluk yapısına ek olarak işlevsel anotasyona ulaşır.</figcaption>
+</figure>
+</div>
+<p>Amplikon analizinin iki çeşidi vardır:</p>
+<ul>
+<li><strong>OTU</strong>: operasyonel taksonomik birim (operational taxonomic unit)</li>
+<li><strong>ASV</strong>: amplikon dizi varyantı (amplicon sequence variant)</li>
+</ul>
+<p>Amplikon dizileme (ör. bakteriler için 16S rRNA geni) daha ucuz ve basit bir analiz akışına sahiptir ve mikrobiyal topluluk kompozisyonu hakkında bilgi verir; ancak daha geniş çeşitliliği ve işlevsel ayrıntıları kaçırabilir. Shotgun metagenomik ise tüm genetik materyali dizileyerek mikrobiyal çeşitlilik ve işlevsel potansiyel hakkında kapsamlı bir görünüm sunar, fakat daha karmaşık ve pahalı bir analiz gerektirir.</p>
+<p>OTU’lar dizileri benzerliklerine göre gruplar; bu yaklaşım daha ince taksonomik farkları gizleyebilir ve geleneksel amplikon analiz akışlarında (ör. mothur) kullanılır. ASV’ler ise dizileri gruplamadan, birebir dizi olarak temsil eder; daha yüksek çözünürlük ve daha doğru taksonomik tanımlama sağlar ve modern amplikon analiz akışlarında (ör. DADA2, QIIME 2) giderek daha fazla tercih edilmektedir.</p>
+</section>
+<section id="ön-işleme-pre-processing" class="level2">
+<h2 class="anchored" data-anchor-id="ön-işleme-pre-processing">Ön işleme (pre-processing)</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/preprocessing.png" class="img-fluid figure-img"></p>
+<figcaption>İyi, orta ve kötü kalite bölgeleri işaretlenmiş FastQC grafiği</figcaption>
+</figure>
+</div>
+<ul>
+<li>Veriyi filtrelemenin ve kırpmanın (trimming) birçok yolu vardır</li>
+<li>Kalite ile korunan bilgi miktarı arasında bir denge (trade-off) söz konusudur</li>
+</ul>
+<p>Metagenomikte ön işleme; kalite kontrol, düşük kaliteli dizilerin kırpılması, kontaminantların uzaklaştırılması ve gereksiz ya da hatalı verinin filtrelenmesi gibi adımlarla ham dizileme verisini analize hazırlama sürecidir. Bu aşama, sonraki analizlerde kullanılacak verinin doğru ve güvenilir olması için kritiktir.</p>
+<p>Bir yandan sıkı kalite kontrol hataları ve kontaminantları uzaklaştırarak verinin doğruluğunu artırır, ancak özellikle düşük bollukta bulunan veya iyi dizilenmemiş organizmalara ait faydalı bilgilerin kaybına yol açabilir. Öte yandan daha fazla veri tutmak, düşük kaliteli dizileri veya gürültüyü de analize dahil ederek yorumlamayı zorlaştırabilir. Bu dengeyi kurmak için ön işleme adımları, hataları en aza indirirken anlamlı analiz için yeterli kapsamı (coverage) koruyacak şekilde optimize edilmelidir.</p>
+</section>
+<section id="otu-kümeleme-gürültü-giderme-denoising" class="level2">
+<h2 class="anchored" data-anchor-id="otu-kümeleme-gürültü-giderme-denoising">OTU kümeleme / Gürültü giderme (denoising)</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>OTU kümeleme:</strong></p>
+<ul>
+<li>Cins (genus) düzeyinde ayrım için %97 dizi benzerliğine göre kümeleme</li>
+<li>OTU’lar veri setine bağlıdır: farklı veri setleri karşılaştırılamaz</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/otu.png" class="img-fluid figure-img"></p>
+<figcaption>Yaprakları etrafında %97 benzerlik eşiğiyle oluşturulmuş OTU kümeleri gösteren ağaç</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>ASV gürültü giderme:</strong></p>
+<ul>
+<li>Gerçek dizi varyasyonlarını dizileme hatalarından ayırt eder</li>
+<li>Bir hata modeline ve hata içeren dizilerin tekrar tekrar gözlenme olasılığının düşük olduğu varsayımına dayanır</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/clustering.png" class="img-fluid figure-img"></p>
+<figcaption>Hiyerarşik kümeleme gösterilen DNA dizileri</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>OTU kümeleme, benzer okumaları önceden belirlenmiş bir benzerlik eşiğine göre operasyonel taksonomik birimler halinde gruplar. Bu veriyi sadeleştirir, ancak yakın akraba türleri bir araya toplayarak daha ince taksonomik farkları gizleyebilir ve çözünürlüğü düşürebilir. ASV gürültü giderme ise dizileri gruplamadan birebir dizi varyantlarını belirler ve korur; benzersiz dizileri ayırt ederek ve hataları azaltarak daha yüksek çözünürlük ve daha kesin taksonomik tanımlama sağlar. Bununla birlikte daha gelişmiş algoritmalar ve hesaplama kaynakları gerektirir.</p>
+</section>
+<section id="kimera-uzaklaştırma" class="level2">
+<h2 class="anchored" data-anchor-id="kimera-uzaklaştırma">Kimera uzaklaştırma</h2>
+<ul>
+<li>PCR sırasında birden fazla dizi birleşerek hibrit bir dizi oluşturabilir</li>
+<li>Daha doğru sonuçlar için bu diziler veriden çıkarılmalıdır</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/chimeras.png" class="img-fluid figure-img"></p>
+<figcaption>Yarım kalan uzama yanlış bağlanmaya (mispriming) yol açar, bu da yanlış diziyle uzatılır ve sonuçta kimera oluşur</figcaption>
+</figure>
+</div>
+<p>Kimera uzaklaştırma, mikrobiyom veri işlemede kritik bir adımdır. Kimeralar, PCR amplifikasyonu sırasında iki veya daha fazla farklı dizinin hatalı şekilde birleşmesiyle ortaya çıkan yapay DNA dizileridir. Bu diziler gerçek biyolojik varlıkları yansıtmadığı için mikrobiyal topluluğun temsilini bozabilir. Taksonomik sınıflandırma ve çeşitlilik değerlendirmesi gibi sonraki analizlerde doğru ve güvenilir sonuçlar için kimeraların uzaklaştırılması şarttır.</p>
+<blockquote class="blockquote">
+<p><strong>Tartışma (bonus):</strong> Kimeralar amplikon verisinde neden RNA-seq’e kıyasla çok daha önemli bir sorundur?</p>
+</blockquote>
+<!-- İpucu: amplikon verisinde her dizi potansiyel olarak yeni bir takson/ASV demektir; kimera sahte bir "yeni tür" gibi görünür. Ayrıca yüksek döngülü PCR ve birbirine çok benzeyen şablonlar kimera oluşumunu artırır. RNA-seq'te okumalar bilinen bir referansa hizalanır, kimeralar çoğunlukla hizalanmaz ve göz ardı edilir. -->
+</section>
+<section id="işaretleyici-marker-veritabanında-arama-ve-taksonomi-ataması" class="level2">
+<h2 class="anchored" data-anchor-id="işaretleyici-marker-veritabanında-arama-ve-taksonomi-ataması">İşaretleyici (marker) veritabanında arama ve taksonomi ataması</h2>
+<ul>
+<li>Referans veritabanlarıyla homoloji
+<ul>
+<li><p>Amplikon</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/silva-greengenes.png" class="img-fluid figure-img"></p>
+<figcaption>Greengenes (Berkeley, 2013, 200 bin kayıt) ve SILVA (Max Planck, 2015, 172 bin kayıt) veritabanları</figcaption>
+</figure>
+</div></li>
+<li><p>Shotgun: MetaPhlAn veritabanı</p>
+<ul>
+<li>~1 milyon klada özgü (clade-specific) işaretleyici gen</li>
+<li>~17.000 referans genom (bakteri, arke, virüs ve ökaryot)</li>
+<li>(Not: güncel sürüm MetaPhlAn 4, ~5,1 milyon işaretleyici gen ve ~27.000 tür düzeyinde genom kutusu içerir)</li>
+</ul></li>
+</ul></li>
+<li>Doğruluk, kullanılan veritabanının kalitesine ve eksiksizliğine bağlıdır</li>
+<li>Veritabanları kaçınılmaz olarak eksiktir</li>
+</ul>
+<p>Mikrobiyom çalışmalarında işaretleyici veritabanında arama, dizileme verisinin bir referans veritabanıyla karşılaştırılarak mikrobiyal dizilerin tanımlanması anlamına gelir. Örneğin amplikon dizilemede diziler, rRNA gen dizilerini içeren SILVA veritabanıyla karşılaştırılarak mikroorganizmalar bilinen genetik işaretleyicilere göre sınıflandırılabilir. Shotgun metagenomikte ise çeşitli mikroorganizmalara özgü işaretleyici genler içeren MetaPhlAn veritabanı kullanılabilir; bu sayede kesin taksonomi ataması ve mikrobiyal topluluğun ayrıntılı profili elde edilir.</p>
+<blockquote class="blockquote">
+<p><strong>Tartışma 5 — Görünmez organizma:</strong> Veritabanında hiç referansı olmayan bir türe ne olur?</p>
+</blockquote>
+<!-- İpucu: her yöntem farklı şekilde başarısız olur. MetaPhlAn onu hiç görmez (kaçırır), Kraken yanlış etiketler (en yakın akrabaya veya üst taksona atar), 16S ise cins düzeyinde kalabilir. -->
+</section>
+<section id="işlevsel-veritabanında-arama" class="level2">
+<h2 class="anchored" data-anchor-id="işlevsel-veritabanında-arama">İşlevsel veritabanında arama</h2>
+<ul>
+<li>Gen ailelerini tanımlamak için veritabanları
+<ul>
+<li>UniRef50</li>
+<li>UniRef90</li>
+</ul></li>
+<li>Diğer işlevsel kategorilere gruplama
+<ul>
+<li>MetaCyc reaksiyonları</li>
+<li>KEGG ortolog grupları (KO)</li>
+<li>Pfam domainleri</li>
+<li><ol start="4" type="1">
+<li>düzey enzim komisyonu (EC) kategorileri</li>
+</ol></li>
+<li>EggNOG (COG’lar dahil)</li>
+<li>Gen Ontolojisi (GO)</li>
+<li>Bilgilendirici (informative) GO</li>
+</ul></li>
+<li>Metabolik yolak (pathway) rekonstrüksiyonu</li>
+</ul>
+<p>İşlevsel analiz için UniRef50 ve UniRef90 gibi veritabanları kullanılabilir; bu veritabanları dizileri temsili kümeler halinde gruplayarak proteinlerin ve işlevlerinin tanımlanmasına yardımcı olur. MetaCyc reaksiyonları, metabolik yolaklar ve enzimatik reaksiyonlar hakkında ayrıntılı bilgi sağlayarak mikrobiyomun metabolik kapasitesinin belirlenmesine olanak tanır. EggNOG, ortolog grup anotasyonları sunarak gen işlevlerinin ve evrimsel ilişkilerin tahmin edilmesine yardımcı olur. Bu işlevsel veritabanları, taksonomik veriyi tamamlayarak mikrobiyal topluluğun biyolojik rolleri ve potansiyel aktiviteleri hakkında daha derin bilgi sağlar.</p>
+<blockquote class="blockquote">
+<p><strong>Tartışma 6 — Gen mi, aktivite mi?</strong> Örnekte bir kinaz geni bulduk. Bu kinaz gerçekten aktif mi?</p>
+</blockquote>
+<!-- İpucu: metagenomik sadece potansiyeli (gen varlığını) gösterir; aktivite için metatranskriptomik (ifade) veya metaproteomik gerekir. -->
+</section>
+<section id="sonuçlar-otu-tablosu" class="level2">
+<h2 class="anchored" data-anchor-id="sonuçlar-otu-tablosu">Sonuçlar: OTU tablosu</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/otutable.png" class="img-fluid figure-img"></p>
+<figcaption>Excel tablosu ekran görüntüsü</figcaption>
+</figure>
+</div>
+<p>Mikrobiyom çalışmalarının sonuçları genellikle OTU tablosu (veya ASV tablosu) gibi kapsamlı bir özet tabloda derlenir. Bu tabloda her satır bir OTU’yu, her sütun ise analiz edilen farklı bir örneği temsil eder. Hücrelerdeki değerler, her OTU’nun her örnekteki bolluğunu (genellikle okuma sayısı veya göreli frekans olarak) gösterir. Bu format, birden fazla örnekteki mikrobiyal topluluk kompozisyonuna ayrıntılı bir bakış sunar; araştırmacıların çeşitlilik ve bolluk desenlerini karşılaştırmasına, örnek grupları arasındaki farkları, mikrobiyal çeşitliliği ve çevresel ya da sağlıkla ilgili değişkenlerle olan korelasyonları istatistiksel olarak değerlendirmesine olanak tanır. Mikrobiyom çalışmalarının diğer türleri için benzer tablolar taksonomi tabloları, gen tabloları ve yolak tablolarıdır.</p>
+<blockquote class="blockquote">
+<p><strong>Tartışma 4 — Antibiyotik bilmecesi:</strong> Antibiyotik tedavisinden sonra <em>Bacteroides</em>’in oranı %30’dan %60’a çıkıyor. <em>Bacteroides</em> gerçekten çoğaldı mı?</p>
+</blockquote>
+<!-- İpucu: kompozisyonel veri; göreli bolluk toplamı %100'e sabittir. Diğer bakteriler öldüyse Bacteroides'in mutlak miktarı değişmeden oranı artabilir. Mutlak bolluk için spike-in veya qPCR gerekir. -->
+</section>
+<section id="sonuçlar-görselleştirme" class="level2">
+<h2 class="anchored" data-anchor-id="sonuçlar-görselleştirme">Sonuçlar: Görselleştirme</h2>
+<p>Mikrobiyom verisinin görselleştirilmesi; karmaşık ve çok boyutlu veriyi yorumlanabilir ve erişilebilir formatlara dönüştürerek araştırmacıların mikrobiyal toplulukların kompozisyonunu ve çeşitliliğini hızlıca kavramasını sağlar.</p>
+<section id="krona" class="level3">
+<h3 class="anchored" data-anchor-id="krona">Krona</h3>
+<ul>
+<li>Örnek taksonomisinin interaktif olarak incelenmesi</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/krona_lacto.png" class="img-fluid figure-img"></p>
+<figcaption>Krallıktan cins ve tür düzeyine kadar her taksonomik seviye için halkalar içeren halka (doughnut) grafiği</figcaption>
+</figure>
+</div>
+<p>Krona, mikrobiyom verisini interaktif olarak incelemek için kullanılan bir görselleştirme aracıdır. Taksonomik sınıflandırma ve bolluk bilgisi içeren tablo, Krona ile uyumlu bir dosyaya dönüştürülür. Krona bu dosyadan, her katmanın farklı bir taksonomik seviyeyi (filum, sınıf, takım, aile, cins, tür) temsil ettiği interaktif, çok katmanlı bir pasta grafiği oluşturur. Kullanıcılar bir dilime tıklayarak alt taksonomik seviyelere inebilir; dilim büyüklükleri ilgili taksonun göreli bolluğunu gösterir. Bu sayede mikrobiyal topluluk yapısı sezgisel ve interaktif biçimde incelenebilir, örnekler arasındaki desenler ve farklar kolayca fark edilebilir.</p>
+</section>
+<section id="phinch" class="level3">
+<h3 class="anchored" data-anchor-id="phinch">Phinch</h3>
+<ul>
+<li>BIOM dosyası girdisi</li>
+<li>Çeşitli görselleştirmeler</li>
+<li>Çoklu örnek verisi</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/shared/images/phinch_overviewpage.png" class="img-fluid figure-img"></p>
+<figcaption>Birden fazla grafik türünü gösteren Phinch web sitesi ekran görüntüsü</figcaption>
+</figure>
+</div>
+<p>Phinch, mikrobiyom verisini görselleştirmek için kullanılan bir diğer güçlü araçtır; karmaşık veri setlerinin incelenmesine yardımcı olan interaktif ve özelleştirilebilir grafikler sunar.</p>
+</section>
+</section>
+<section id="diferansiyel-analizler" class="level2">
+<h2 class="anchored" data-anchor-id="diferansiyel-analizler">Diferansiyel analizler</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/maaslin2.jpg" class="img-fluid figure-img"></p>
+<figcaption>MaAsLin2 örneği</figcaption>
+</figure>
+</div>
+<p><a href="https://doi.org/10.1101/2021.01.20.427420">kaynak</a></p>
+<p>MaAsLin2 gibi araçlarla yapılan diferansiyel mikrobiyom analizi, farklı gruplar veya koşullar arasındaki mikrobiyal topluluk profillerini karşılaştırarak mikrobiyal bolluk veya çeşitlilikteki anlamlı farkları belirler. MaAsLin2, karmaşık ve çok boyutlu veriyi işlemek ve olası karıştırıcı (confounder) değişkenleri hesaba katmak için doğrusal modeller kullanır ve hangi mikropların farklı bollukta olduğuna dair güvenilir istatistiksel sonuçlar sunar. Bu analiz, mikrobiyal değişimlerin hastalık durumları veya çevresel değişiklikler gibi faktörlerle nasıl ilişkili olduğunu anlamaya ve potansiyel biyobelirteçleri ve işlevsel etkileri ortaya çıkarmaya yardımcı olur.</p>
+</section>
+<section id="çeşitlilik-diversity" class="level2">
+<h2 class="anchored" data-anchor-id="çeşitlilik-diversity">Çeşitlilik (diversity)</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/diversity_differences.png" class="img-fluid figure-img"></p>
+<figcaption>Çeşitlilik örneği</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Alfa (α) çeşitliliği</strong>, tek bir örnek içindeki çeşitliliği ölçer; tür sayısını ve bunların göreli bolluklarını yansıtır.</li>
+<li><strong>Beta (β) çeşitliliği</strong>, örnekler arasındaki mikrobiyal toplulukları karşılaştırır; tür kompozisyonu ve bolluğundaki farklılıkları ortaya koyar.</li>
+</ul>
+<p>Bu iki ölçüt birlikte hem toplulukların kendi içindeki çeşitliliği hem de farklı koşullar arasında nasıl değiştikleri hakkında bilgi verir.</p>
+</section>
+<section id="birleştirme-assembly" class="level2">
+<h2 class="anchored" data-anchor-id="birleştirme-assembly">Birleştirme (assembly)</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/individual-assembly.png" class="img-fluid figure-img"></p>
+<figcaption>Birleştirme örneği</figcaption>
+</figure>
+</div>
+<p>Mikrobiyom assembly’si, mikroorganizmaların işlevsel potansiyelini ve çeşitliliğini anlamak amacıyla dizileme verisinden tam genomlarının yeniden oluşturulmasını kapsar.</p>
+</section>
+<section id="gruplama-binning" class="level2">
+<h2 class="anchored" data-anchor-id="gruplama-binning">Gruplama (binning)</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/images/binning.png" class="img-fluid figure-img"></p>
+<figcaption>Binning örneği</figcaption>
+</figure>
+</div>
+<p>Dizileme verisinden contig’ler oluşturulduktan sonra binning; bu contig’leri genetik benzerlik, kapsam (coverage) ve diğer özelliklerine göre ayırıp sınıflandırarak karışık örnekten tek tek mikrobiyal genomların (MAG: metagenome-assembled genome) yeniden oluşturulmasına yardımcı olur.</p>
+<p><a href="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/introduction/slides.html#1">Sunum kaynağı: Introduction to Microbiome Analysis (GTN)</a> — Yazarlar: Paul Zierep, Bérénice Batut, Saskia Hiltemann. İçerik <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> lisansı ile paylaşılmıştır.</p>
+</section>
+</section>
+<section id="amplikon-analizi-16s-dada2" class="level1">
+<h1>Amplikon analizi (16S, DADA2)</h1>
+<p>Bu bölümdeki sonuçlar “<a href="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/tutorial.html">Building an amplicon sequence variant (ASV) table from 16S data using DADA2</a>” başlıklı materyalden alınmıştır. Uygulamanın adım sayısı fazla olduğundan derste sadece sonuçlarını inceleyeceğiz. Uygulama sayfasında tüm adımları tek seferde çalıştıran bir Galaxy iş akışı (workflow) da mevcuttur.</p>
 <section id="çalışma" class="level2">
 <h2 class="anchored" data-anchor-id="çalışma">Çalışma</h2>
 <p><img src="images/experiment_setup_1734416647.png" class="img-fluid"></p>
 <p><a href="https://training.galaxyproject.org/training-material/topics/microbiome/tutorials/mothur-miseq-sop-short/tutorial.html#understanding-our-input-data">kaynak</a></p>
+<p>Veri seti Schloss laboratuvarının çalışmasından gelmektedir: sütten kesilen farelerden 365 gün boyunca her gün dışkı örneği toplanmış ve 16S rRNA geninin V4 bölgesi Illumina MiSeq ile (2x250 bp) dizilenmiştir. Araştırmacılar, sütten kesildikten sonraki ilk 10 gündeki hızlı kilo artışının mikrobiyomun kararlılığını, 140-150. günlerdeki mikrobiyoma kıyasla etkileyip etkilemediğini merak etmişlerdir. Uygulamada tek bir farenin 20 farklı zaman noktasındaki örnekleri (10 erken, 10 geç) kullanılmaktadır.</p>
+<p>Bu veri seti klasik <strong>mothur MiSeq SOP</strong> uygulamasında da kullanılan veri setidir. mothur OTU tabanlı geleneksel bir yaklaşımdır; günümüzde amplikon analizlerinde ağırlıklı olarak ASV tabanlı <strong>DADA2</strong> ve <strong>QIIME 2</strong> kullanılmaktadır.</p>
+</section>
+<section id="dada2-analiz-adımları" class="level2">
+<h2 class="anchored" data-anchor-id="dada2-analiz-adımları">DADA2 analiz adımları</h2>
+<p>DADA2’nin çıktısı bir <strong>ASV tablosudur</strong>: sütunlar örnekleri, satırlar ASV’leri gösterir ve her hücre o ASV’nin o örnekte kaç kez gözlendiğini belirtir. Bu tablo geleneksel OTU tablosuna benzer, ancak OTU1, OTU2 gibi soyut birimler yerine “gerçek” dizi varyantlarının dizilerini içerir. DADA2, amplikon dizileme sırasında oluşan hataları modelleyen bir algoritma kullanır ve bu hata modeli sayesinde örneğin gerçek kompozisyonunu tahmin eder. Yayınlanan karşılaştırmalara göre DADA2, OTU yöntemlerinin kaçırdığı gerçek biyolojik varyasyonu yakalarken daha az sahte (spurious) dizi üretir.</p>
+<p>Analiz akışı:</p>
+<ol type="1">
+<li>Okumaların hazırlanması
+<ol type="1">
+<li>Okuma kalite profillerinin incelenmesi</li>
+<li>Filtreleme ve kırpma</li>
+<li>Hata oranlarının öğrenilmesi (hata modeli)</li>
+<li>Örnek kompozisyonunun çıkarımı (denoising)</li>
+<li>İleri/geri okumaların birleştirilmesi</li>
+</ol></li>
+<li>Dizi tablosunun oluşturulması
+<ol type="1">
+<li>Dizi (ASV) tablosu</li>
+<li>Kimeraların uzaklaştırılması</li>
+</ol></li>
+<li>Taksonomi ataması (SILVA veritabanı, naive Bayes sınıflandırıcı)</li>
+<li>phyloseq ile ASV’lerin incelenmesi (çeşitlilik, ordinasyon, bolluk grafikleri)</li>
+</ol>
+</section>
+<section id="sonuçlar" class="level2">
+<h2 class="anchored" data-anchor-id="sonuçlar">Sonuçlar</h2>
+<section id="okuma-kalitesi" class="level3">
+<h3 class="anchored" data-anchor-id="okuma-kalitesi">Okuma kalitesi</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_forward.png" class="img-fluid figure-img"></p>
+<figcaption>İleri okumaların kalite profilleri (X ekseni: okuma uzunluğu, Y ekseni: kalite skoru)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_reverse.png" class="img-fluid figure-img"></p>
+<figcaption>Geri okumaların kalite profilleri</figcaption>
+</figure>
+</div>
+<p>Geri (reverse) okumaların kalitesi okumanın sonuna doğru belirgin şekilde düşmektedir. Bu nedenle ileri okumalar 240, geri okumalar 160 bazda kırpılmıştır.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/plotQualityProfile_reverse_after_filter_trim.png" class="img-fluid figure-img"></p>
+<figcaption>Kırpma ve filtrelemeden sonra geri okumaların kalite profilleri</figcaption>
+</figure>
+</div>
+</section>
+<section id="hata-modeli" class="level3">
+<h3 class="anchored" data-anchor-id="hata-modeli">Hata modeli</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/learnErrors_forward.png" class="img-fluid figure-img"></p>
+<figcaption>İleri okumalar için her olası baz dönüşümünün kalite skoruna bağlı hata oranları</figcaption>
+</figure>
+</div>
+<p>DADA2 her veri seti için ayrı bir hata modeli öğrenir. Grafikte noktalar gözlenen hata oranlarını, siyah çizgi ise tahmin edilen hata oranlarını gösterir. Beklendiği gibi kalite skoru arttıkça hata oranı düşmektedir. ASV’lerin dizileme hatalarından ayırt edilebilmesi bu modele dayanır.</p>
+</section>
+<section id="alfa-çeşitliliği" class="level3">
+<h3 class="anchored" data-anchor-id="alfa-çeşitliliği">Alfa çeşitliliği</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/alphadiversity_metrics.png" class="img-fluid figure-img"></p>
+<figcaption>α çeşitliliğinin açıklaması</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/alpha_diversity.png" class="img-fluid figure-img"></p>
+<figcaption>Shannon ve Simpson indekslerine göre α çeşitliliği (X ekseni: gün, renk: erken/geç)</figcaption>
+</figure>
+</div>
+</section>
+<section id="ordinasyon-beta-çeşitliliği" class="level3">
+<h3 class="anchored" data-anchor-id="ordinasyon-beta-çeşitliliği">Ordinasyon (beta çeşitliliği)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/ordination.png" class="img-fluid figure-img"></p>
+<figcaption>NMDS ordinasyon grafiği; kırmızı noktalar erken, mavi noktalar geç örnekler</figcaption>
+</figure>
+</div>
+<p>Ordinasyon grafiğinde erken ve geç örnekler birbirinden ayrışmaktadır. Yani farenin bağırsak mikrobiyomu sütten kesildikten hemen sonraki dönemde, 140-150. günlerdekinden farklıdır. Bu sonuç çalışmanın temel sorusuna verilen cevaptır.</p>
+</section>
+<section id="aile-düzeyinde-bolluk" class="level3">
+<h3 class="anchored" data-anchor-id="aile-düzeyinde-bolluk">Aile düzeyinde bolluk</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/images/barplot2.png" class="img-fluid figure-img"></p>
+<figcaption>Aile düzeyinde yığılmış bolluk grafiği (500’den fazla okuması olan taksonlar)</figcaption>
+</figure>
+</div>
+<p>Her çubuk bir örneği, renkler ise bakteri ailelerini gösterir. Okunabilirlik için yalnızca 500’den fazla okuma sayısına sahip taksonlar gösterilmiştir.</p>
+</section>
+</section>
+</section>
+<section id="shotgun-metagenomik-taksonomik-profilleme-uygulama" class="level1">
+<h1>Shotgun metagenomik: Taksonomik profilleme (uygulama)</h1>
+<p>Uygulama: “<a href="https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/taxonomic-profiling/tutorial.html">Taxonomic Profiling and Visualization of Metagenomic Data</a>”</p>
+<p>Bu uygulamada Meksika’daki Cuatro Ciénegas bölgesinden alınan iki örneğin (JC1A ve JP4D) <strong>shotgun</strong> metagenomik verisi kullanılmaktadır. Aynı veri iki farklı taksonomik profilleme yaklaşımıyla analiz edilecektir:</p>
+<ol type="1">
+<li><strong>k-mer tabanlı sınıflandırma: Kraken2 (+ Bracken)</strong>
+<ul>
+<li>Okumalar k uzunluğunda parçalara (k-mer) bölünür ve bilinen genomlardan oluşturulmuş bir veritabanında aranır. Her k-mer, onu içeren genomların en düşük ortak atasına (LCA) atanır.</li>
+<li>Çok hızlıdır ve hassasiyeti yüksektir, ancak yanlış pozitif oranı da yüksektir (uygulamada <code>confidence = 0.1</code> kullanılmasının sebebi budur).</li>
+<li>Bracken, Kraken2’nin okuma sayılarından tür düzeyinde daha doğru bolluk tahmini yapar.</li>
+<li>Sonuçlar Krona ve Pavian ile görselleştirilir.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Tartışma 3 — RNA-seq benzerliği:</strong> “Büyük genomlar daha fazla okuma alır” sorunu, RNA-seq’teki hangi soruna benziyor? Bracken’ın yaptığı yeniden dağıtım RNA-seq’te neye benziyor?</p>
+</blockquote>
+<!-- İpucu: transkript uzunluğu, RPKM/TPM normalizasyonu. Bracken: çoklu hizalanan (multi-mapping) okumaların EM ile dağıtılması (Salmon gibi). --></li>
+<li><strong>İşaretleyici gen tabanlı sınıflandırma: MetaPhlAn</strong>
+<ul>
+<li>Klada özgü işaretleyici genler kullanılır.</li>
+<li>Kesinliği (precision) yüksektir, ancak hassasiyeti daha düşüktür.</li>
+<li>Sonuçlar Krona ile görselleştirilir.</li>
+</ul></li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://galaxyproject.github.io/training-material/topics/microbiome/faqs/images/kmers-kraken.jpg" class="img-fluid figure-img"></p>
+<figcaption>Kraken sınıflandırma algoritması</figcaption>
+</figure>
+</div>
+<p>Uygulamanın sonunda iki yöntemin sonuçlarını karşılaştırın. MetaPhlAn, Kraken2’ye göre çok daha az çeşitli bir topluluk bulmaktadır ve okuma sayısı daha az olan JC1A örneğinde hiçbir takson tanımlayamamaktadır. Hangi sonucun doğru olduğunu anlamak için içeriği bilinen bir <strong>mock topluluk</strong> veya benchmark veri seti gerekir.</p>
+<blockquote class="blockquote">
+<p><strong>Tartışma 2 — Kraken mı, MetaPhlAn mı?</strong> Kraken okumaların yaklaşık %80’ini sınıflandırıyor, MetaPhlAn ise okumaların sadece yaklaşık %5’ini kullanıyor. Hangisine daha çok güvenirsiniz, neden?</p>
+</blockquote>
+<!-- İpucu: hassasiyet (sensitivity/recall) ile kesinlik (precision) arasındaki denge. Kraken çok okuma sınıflandırır ama yanlış pozitif üretir; MetaPhlAn sadece işaretleyici genlere düşen okumaları kullanır, az ama güvenilir sonuç verir. -->
+</section>
+<section id="özet-amplikon-vs.-shotgun" class="level1">
+<h1>Özet: Amplikon vs.&nbsp;Shotgun</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Amplikon (16S)</th>
+<th>Shotgun metagenomik</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dizilenen</td>
+<td>Tek bir işaretleyici gen bölgesi (ör. 16S V4)</td>
+<td>Örnekteki tüm DNA</td>
+</tr>
+<tr class="even">
+<td>Maliyet</td>
+<td>Düşük (~50-100 $/örnek)</td>
+<td>Yüksek (1000 $+/örnek)</td>
+</tr>
+<tr class="odd">
+<td>Taksonomik çözünürlük</td>
+<td>Genellikle cins (genus) düzeyi</td>
+<td>Tür, hatta suş düzeyi</td>
+</tr>
+<tr class="even">
+<td>İşlevsel bilgi</td>
+<td>Yok</td>
+<td>Var (gen aileleri, yolaklar)</td>
+</tr>
+<tr class="odd">
+<td>Başlıca yanlılıklar</td>
+<td>Primer/V bölgesi seçimi, 16S kopya sayısı farklılıkları, PCR</td>
+<td>Konak DNA’sı, veritabanı eksikliği, genom büyüklüğü</td>
+</tr>
+<tr class="even">
+<td>Tipik araçlar</td>
+<td>DADA2, QIIME 2 (ASV); mothur (OTU)</td>
+<td>Kraken2 + Bracken, MetaPhlAn; assembly ve binning</td>
+</tr>
+<tr class="odd">
+<td>Hesaplama gereksinimi</td>
+<td>Düşük-orta</td>
+<td>Yüksek</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>
@@ -229,13 +916,14 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -255,7 +943,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -264,8 +953,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -279,6 +1029,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -441,44 +1192,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -576,6 +1337,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
