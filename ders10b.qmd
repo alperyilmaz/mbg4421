@@ -1,0 +1,232 @@
+---
+title: "Metagenomik - Bölüm2"
+subtitle: "MBG4421 - Ders10b"
+author: "Alper Yılmaz"
+date: 2026-12-12
+format: html
+typora-copy-images-to: images
+---
+
+## Kaynaklar
+
+Bu dersin içeriği Galaxy Training Network (GTN) materyallerinden derlenmiştir:
+
+- Uygulama (amplikon): [Building an amplicon sequence variant (ASV) table from 16S data using DADA2](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/tutorial.html)
+
+
+## Dada2 ile mikrobiyom analizi
+
+# DADA2 16S dersi: adımlar ve tartışma noktaları
+
+22 Aralık 2026 · Alper Yılmaz
+
+## Genel bakış
+
+Ders, Galaxy'nin [DADA2 16S eğitimini](https://galaxyproject.github.io/training-material/topics/microbiome/tutorials/dada-16S/tutorial.html) workflow üzerinden izler ve araçları öğrencilerin aklında kalacak dört aşamada toplar: **temizle, gürültü gider, birleştir, adlandır**.
+
+| Aşama | Galaxy araçları | Cevapladığı soru |
+| --- | --- | --- |
+| Temizle | plotQualityProfile, filterAndTrim | Hangi bazlara ve okumalara güvenebiliriz? |
+| Gürültü gider | learnErrors, dada | Hangi diziler gerçek, hangileri dizileme hatası? |
+| Birleştir | mergePairs, makeSequenceTable, removeBimeraDenovo, sequence counts | Tam V4 dizisi nedir, her örnekte kaç okuma var? |
+| Adlandır | assignTaxonomy and addSpecies, ardından phyloseq | Bunlar hangi bakteriler, örnekler nasıl farklılaşıyor? |
+
+### Veri seti
+
+- Schloss laboratuvarından fare dışkı örnekleri; 2×250 Illumina MiSeq, 16S'in V4 bölgesi.
+- Tek bir dişi fare, 20 zaman noktası: 10 erken (sütten kesildikten sonraki 0–9. günler), 10 geç (141–150. günler); ayrıca bir `Mock` kontrol topluluğu.
+- Dosya adları örneği gösterir: `F3D0` = 3 numaralı dişi, 0. gün; `_R1` ileri (forward), `_R2` geri (reverse) okuma.
+- Dosyalar eşli bir koleksiyonda (paired collection) toplanır: 40 dosya 20 çift olur.
+
+### Workflow parametreleri
+
+| Parametre | Değer | Anlamı |
+| --- | --- | --- |
+| Forward okuma uzunluğu | 240 | Forward okumaları 240. bazdan sonra kes |
+| Reverse okuma uzunluğu | 160 | Reverse okumaları 160. bazdan sonra kes |
+| Pool samples | process samples individually | Her örnek ayrı ayrı işlenir; havuzlama birden fazla örnekte görülen nadir varyantları yakalar ama daha yavaştır |
+| Referans veritabanı | SILVA 132 | Sondaki taksonomi ataması için |
+
+Kesme uzunlukları bir sonraki bölümdeki kalite grafiklerinden gelir: gerçek çalışmada önce grafiklere bakılır, sonra bu sayılar seçilir.
+
+## 1. Temizle
+
+Temizleme, okumaların kötü uçlarını keser ve hâlâ kötü olan okumaları atar; böylece sonraki adımlar dizileme hatalarını bakteri sanmaz.
+
+### plotQualityProfile
+
+FastQC'deki baz başına kalite grafiğiyle aynı fikir, yalnızca DADA2 içinde çizilir: her örnek için bir panel, x ekseninde pozisyon, y ekseninde kalite.
+
+- **Yeşil çizgi**: her pozisyondaki ortalama kalite. **Turuncu çizgiler**: çeyrekler. **Gri ısı haritası**: o pozisyonda her skorun ne sıklıkta görüldüğü.
+- **Kırmızı çizgi**: o uzunluğa ulaşan okumaların oranı; Illumina'da düzdür, çünkü tüm okumalar aynı uzunluktadır.
+- Forward okumalar neredeyse sona kadar iyi kalır → 240'ta kesilir. Reverse okumalar yaklaşık 160'tan sonra çöker → 160'ta kesilir.
+- Kalitenin okuma boyunca düşmesi teknolojiden kaynaklanır: her döngüde bir baz eklenir, kümedeki moleküller zamanla senkronu kaybeder ve sinyal bulanıklaşır. Reverse okuma ikinci dizilenir, kimya daha yorgundur, bu yüzden daha kötüdür.
+- Düşüş burada belirgindir çünkü okumalar uzundur (250 baz); kısa RNA-seq okumaları çoğu zaman kötü kısma hiç ulaşmaz.
+
+### FASTQ kalite skorları
+
+Hata olasılığı = 10^(−Q/10). Q'daki her 10 puan, 10 kat daha az hata demektir.
+
+| Q skoru | Bazın yanlış olma şansı | Sayı olarak | Doğruluk |
+| --- | --- | --- | --- |
+| Q40 | 10.000'de 1 | 0,0001 | %99,99 |
+| Q30 | 1.000'de 1 | 0,001 | %99,9 |
+| Q20 | 100'de 1 | 0,01 | %99 |
+| Q10 | 10'da 1 | 0,1 | %90 |
+| Q0 | neredeyse kesin yanlış | 1 | %0 |
+
+Illumina yaklaşık Q40–41'de tavan yapar; NovaSeq daha düşük, yaklaşık Q37'de sınırlar.
+
+### filterAndTrim
+
+Üç iş yapar:
+
+1. **Keser**: her okumayı sabit bir pozisyonda kısaltır; forward 240, reverse 160.
+2. **Beklenen hataya göre eler (maxEE = 2)**: her bazın Q skorunu hata olasılığına çevirir ve tüm okuma boyunca toplar. Toplamı 2'yi aşan okuma atılır. Forward ve reverse ayrı ayrı değerlendirilir, her birinin sınırı 2'dir.
+3. **N içeren okumaları atar**, çünkü DADA2 bilinmeyen bazlarla çalışamaz.
+
+Eşlerden biri elenirse diğeri de gider. Eğitimde F3D0 örneği 7.793 okumadan 7.113'e iner.
+
+**Çözümlü örnek (150 bazlık okuma):**
+
+| Okuma | Hesap | Beklenen hata | Sonuç |
+| --- | --- | --- | --- |
+| Tamamı Q30 | 150 × 0,001 | 0,15 | Tutulur |
+| Tamamı Q20 | 150 × 0,01 | 1,5 | Tutulur |
+| 130 baz Q30 + 20 baz Q10 | 0,13 + 2,0 | 2,13 | Atılır |
+
+Birkaç çok kötü baz, biraz kötü çok sayıda bazdan daha fazla zarar verir.
+
+filterAndTrim yalnızca pozisyona göre keser; adaptör ya da primer dizisi aramaz. `trimLeft` seçeneği, başlangıçtan sabit sayıda bazı (ör. 20 bazlık bir primeri) kesebilir.
+
+### Tartışma noktaları
+
+- **Veri kaybediyorsak okumaları neden kesiyoruz?** Kötü uçlar hata ekler, hatalar da sahte varyantlara dönüşür. Kesmek ayrıca DADA2'nin nadir gerçek varyantlara duyarlılığını artırır.
+- **Garanti olsun diye neden ikisini de 160'ta kesmiyoruz?** Bunu merak uyandırıcı bir soru olarak bırakın ve birleştirme adımında cevaplayın: V4 için yine birleşir ama boşuna gerçek dizi kaybedilir; daha uzun bir amplikonda okumalar artık buluşmaz.
+- **Adaptörleri ya da primerleri hiç çıkarmadık. Unuttuk mu?**
+  - *Adaptörler:* adaptöre ancak fragman okumadan kısaysa ulaşılır. RNA-seq fragmanları rastgeledir, bazıları kısadır. Buradaki her PCR ürünü yaklaşık aynı uzunluktadır ve 250 bazlık okumalardan uzundur; okumalar adaptöre varmadan biter.
+  - *Primerler:* Schloss protokolünde dizileme primerin hemen sonrasından başlar, bu yüzden bu okumalar doğrudan V4 ile başlar. Kendi verilerinde öğrenciler bunu kontrol etmeli ve primerleri cutadapt ya da `trimLeft` ile çıkarmalıdır.
+  - *Ek soru: sadece 20 harfse primerler neden çıkarılmalı?* Primer dizisi bakteriden değil sentetik oligodan gelir ve çoğu zaman belirsiz (dejenere) bazlar içerir; DADA2 bunları sahte varyant olarak görür. Kalan primerler kimera tespitini de bozar: okumaların çoğu kimera çıkıyorsa sebep neredeyse her zaman kalan primerlerdir.
+  - *Slayt cümlesi:* adaptörlerden sabit amplikon uzunluğu sayesinde kaçınılır; primerleri ise protokol zaten dışarıda bırakmadıysa siz çıkarırsınız.
+
+## 2. Gürültü gider
+
+Gürültü giderme (denoising), gerçek dizileri dizileme hatalarından ayırır: learnErrors bu koşunun nasıl hata yaptığını ölçer, dada da bunu kullanarak her dizi için "gerçek mi, hata kopyası mı" kararını verir.
+
+### learnErrors
+
+- Bir **hata tablosu** oluşturur: her değişim (A→G, A→C, A→T, …) ve her kalite skoru için, bu koşuda o hatanın ne sıklıkta olduğu.
+- Referans genom yoktur. En bol dizileri kendi referansı olarak kullanır: 10.000 kez görülen bir dizi neredeyse kesin gerçektir, çevresindeki neredeyse aynı okumalar da muhtemelen onun hata kopyalarıdır.
+- Farkları sayar, ilk tabloyu kurar, hangi dizilerin gerçek olduğunu yeniden kontrol eder, tabloyu günceller ve değişmeyi bırakana kadar tekrarlar.
+- Forward ve reverse okumalarda ayrı çalışır (eğitim bunun için eşli koleksiyonu iki koleksiyona ayırır).
+
+**Hata grafiğini okumak**: her değişim için küçük bir panel. Noktalar = gözlenen hata oranları. Siyah çizgi = DADA2'nin uydurduğu model. Kırmızı çizgi = yalnızca kalite skorlarının öngördüğü değer. İyi bir grafikte siyah çizgi noktalardan geçer ve kalite arttıkça hata düşer.
+
+### dada
+
+Hiçbir harfi düzeltmez; sayarak çalışır.
+
+1. Aynı okumaları gruplar: A dizisi 10.000 kez görülür.
+2. B dizisi A'dan tek harfle (Q30 pozisyonda A→T) ayrılır ve 50 kez görülür.
+3. Hata tablosuna göre, yalnızca hatalar A'yı yaklaşık 5 kez B'ye çevirir.
+4. Görülen 50, beklenen 5 → hata olamayacak kadar çok → B **gerçek bir ASV**'dir.
+5. B yalnızca 4 kez görülseydi → A'nın hata kopyasıdır; bu 4 okuma A'ya sayılır (A 10.004 olur) ve B ayrı dizi olarak kaybolur.
+
+Hiçbir okuma atılmaz, hiçbir harf değiştirilmez: her okuma, geldiği gerçek dizinin kovasına taşınır. F3D0'da 1.979 benzersiz diziye dağılmış 7.113 okuma, 128 dizi varyantına iner.
+
+**ASV** (amplicon sequence variant, amplikon dizi varyantı) = gürültü gidermeden sağ çıkan, örnekte var olduğuna inanılan tek bir tam dizi. Bu noktada adı yoktur; taksonomi en sonda gelir.
+
+### Tartışma noktaları
+
+- **Neden Illumina için bir, PacBio için bir sabit hata tablosu yapıp sonsuza dek kullanmıyoruz?**
+  - Teknolojiler farklıdır: Illumina çoğunlukla harf değiştirir; PacBio ve Nanopore çoğunlukla harf ekler ya da siler.
+  - Aynı cihazda bile her koşu farklıdır: reaktif partisi, küme yoğunluğu, flow cell, gün.
+  - Forward ve reverse farklıdır: reverse okuma daha gürültülüdür.
+  - Biraz yanlış bir tablo, gerçek bakterilerin atılması ya da sahtelerinin tutulması demektir. Kendi verinden öğrenmek işin bütün püf noktasıdır.
+- **Örnekler üç ayrı koşudan geliyorsa, daha fazla veriden tek tablo öğrenmek için neden hepsini havuzlamıyoruz?** Koşuları karıştırmak üç farklı hata desenini hiçbirine uymayan bir ortalamaya çevirir. Hatalar **koşu koşu** öğrenilir; örnekler yalnızca **aynı koşu içinde** havuzlanır, eğitimde 20 örnekle yapıldığı gibi.
+  - *Slayt cümlesi:* hata modeli markaya değil, koşuya aittir.
+- **Siyah çizgi noktaları izlemezse ne olur?** (eğitimin ötesinde)
+  - *Neden önemli:* model hataları olduğundan az tahmin ederse → hata kopyaları gürültü olamayacak kadar sık görünür → **sahte ASV'ler**. Fazla tahmin ederse → gerçek nadir varyantlar gürültü sayılıp yutulur → **kaybolan bakteriler**.
+  - *Olası nedenler:* gruplanmış (binned) kalite skorları (NovaSeq skorları birkaç değere yuvarlar, uyum bozulur; çözüm, kalite arttıkça hatanın düşmeye devam etmesini zorlamak); öğrenmek için çok az okuma; kalan primerler gibi kirli girdi; yanlış veri türü, ör. PacBio veya Nanopore okumalarını Illumina ayarlarıyla çalıştırmak.
+- **Gürültü giderme okumaları düzenliyor mu?** Hayır. Tek hatalı bir okuma yerinde düzeltilmez; kopyası olduğu gerçek dizinin altında sayılır.
+
+## 3. Birleştir
+
+Bu aşama iki temizlenmiş okumadan tam V4 dizisini yeniden kurar, her örnekte sayar ve sahte melezleri çıkarır.
+
+### mergePairs
+
+- Her temizlenmiş forward okumayı, eşi olan reverse okumanın ters tümleyeniyle hizalar ve ikisini tek diziye yapıştırır.
+- **Hiç uyumsuzluk olmadan en az 12 bazlık örtüşme** ister; düzgün örtüşmeyen çiftler atılır. F3D0'da 128 varyantın 107'si birleşir.
+- Birleştirme gürültü gidermeden **sonra** gelir; hatalar yapıştırmadan önce zaten ayıklanmıştır.
+
+**Örtüşme kuralı:** forward kesim + reverse kesim, amplikondan yaklaşık 20 baz uzun olmalıdır (12 en az değerdir; 20 güvenlik payıdır, çünkü amplikon uzunluğu bakteriler arasında biraz değişir).
+
+| Amplikon | Forward + reverse | Örtüşme | Sonuç |
+| --- | --- | --- | --- |
+| V4, ~253 bp (eğitim) | 240 + 160 = 400 | ~147 | Rahatça birleşir |
+| 400 bp bölge (örnek) | 250 + 170 = 420 | 20 | Birleşir; 420 harf 400 bazı kapsar, 20'si iki kez okunur |
+| V3–V4, ~460 bp | 240 + 160 = 400 | ~60 boşluk | Okumalar buluşmaz; birleştirme başarısız |
+
+Primerler okumalarda duruyorsa amplikonu uzatırlar: önce onların uzunluğunu ekleyin. Oturumdaki `truncation_overlap.svg` diyagramı ilk ve son satırı gösterir.
+
+### makeSequenceTable
+
+- Tek bir tablo kurar: satırlarda örnekler, sütunlarda ASV'ler, her hücrede o örnekteki o ASV'nin okuma sayısı. RNA-seq'teki sayım matrisinin aynısıdır; genlerin yerinde ASV'ler vardır.
+- Eğitimde 293 ASV bulunur. Uzunluk grafiği birleşmiş dizileri 251–255 bp gösterir, V4 için beklenen budur; çok uzun ya da kısa olanlar genellikle özgül olmayan bağlanmadır ve çıkarılabilir.
+
+### removeBimeraDenovo
+
+- Kimera bir PCR melezidir: polimeraz yarı yolda düşer, yarım kopyalanmış iplik bir sonraki döngüde başka bir türün 16S'ine yapışır ve ürün yarı A türü, yarı B türü olur.
+- DADA2, bir ASV daha bol iki ASV'nin sol ve sağ parçalarından birebir kurulabiliyorsa onu kimera sayar. "De novo" = bir veritabanıyla değil, kendi dizilerinizle karşılaştırılır.
+- Eğitimde kimeralar ASV'lerin yaklaşık %21'i ama okumaların yalnızca yaklaşık %4'üdür (okumaların %96,4'ü kalır): çoğu nadirdir.
+
+### sequence counts
+
+Her adımdan sonra örnek başına okuma sayısını izler: filtrelenmiş, temizlenmiş forward, temizlenmiş reverse, birleşmiş, tablo, kimerasız. Hiçbir adımda okumaların çoğu kaybolmamalıdır.
+
+- Birleştirmede büyük kayıp → okumalar örtüşemeyecek kadar kısa kesilmiş.
+- Kimerada büyük kayıp → primerler kalmış.
+
+### Tartışma noktaları (bu sırayla; her biri öncekinin üstüne kurulur)
+
+1. **RNA-seq'te forward ve reverse okumaları hiç birleştirmiyoruz. DADA2 neden ısrar ediyor?** RNA-seq *okumanın nereden geldiğini* sorar: her eş referans genoma yerleştirilir ve çifti referans bir arada tutar. Amplikon çalışması *tam dizinin ne olduğunu* sorar: bu aşamada referans yoktur ve her ASV harfi harfine bütün V4'tür. İki bakteri ortada tek bir bazla ayrılabilir ve onları yalnızca birleşmiş dizi ayırt eder. Shotgun da RNA-seq ile aynı nedenle birleştirme yapmaz: her okuma tek başına sınıflandırılır.
+2. **Örtüşme kuralı** (daha önceki "neden ikisini de 160'ta kesmiyoruz?" sorusunun cevabı). Tablo ve diyagramla anlatın: forward + reverse, amplikon uzunluğunu yaklaşık 20 bazla geçmelidir.
+3. **NovaSeq okuma başına daha ucuz ve çok daha fazla okuma verirken, 16S amplikonlarını neden MiSeq'te diziliyoruz?** Mesele hacim değil, okuma uzunluğu. MiSeq 2×250 ya da 2×300 verir, okumalar kesimden sonra da buluşur. Amplikon çalışmalarının yüz milyonlarca okumaya ihtiyacı yoktur; bir MiSeq koşusu tam yeterlidir.
+4. **2×150 veren yüksek hacimli bir cihazla hangi bölgeyi seçerdiniz: V3, V4 ya da V3–V4?** V4 (~253 bp): toplam 300 baz yaklaşık 47 bazla örtüşür; Earth Microbiome Project gibi büyük projelerin V4'ü seçmesinin nedeni budur. V3 tek başına da yeterince kısadır ama standart V4'tür. V3–V4 (~460 bp) kapsanamaz ve MiSeq 2×300 gerektirir.
+   - *Çıkarım:* çoğalttığınız bölge ile seçtiğiniz cihaz birbirine uymalıdır.
+5. **Shotgun metagenomik için MiSeq (daha uzun, daha az okuma) mı, NovaSeq (daha kısa, çok daha fazla okuma) mı?** Genellikle NovaSeq: birleştirilecek bir şey yoktur, Kraken ya da MetaPhlAn için 150 baz fazlasıyla yeterlidir ve yüzlerce tür artı konak DNA'sı içeren bir örnekte nadir türleri görmek için derinlik en önemlisidir. İstisna: tüm genomları birleştirmek (assembly); burada uzun okumalar (Nanopore, PacBio) çok yardımcı olur.
+   - *Vurucu cümle:* amplikonda okuma uzunluğu satın alırsınız; shotgun'da derinlik. Bu, Kraken ve MetaPhlAn dersine bağlanır.
+6. **Kimeralar burada neden RNA-seq ya da ChIP-seq'e göre çok daha önemli?** Amplikon PCR'ı, hepsi korunmuş bölgeleri paylaşan kalıplar üzerinde 25–35 döngü çalışır ve her benzersiz dizi bir "tür" olur. Kütüphane PCR'ı ilgisiz fragmanlar üzerinde birkaç döngü kullanır; kimerik bir okuma sadece kötü hizalanır.
+
+## 4. Adlandır ve keşfet
+
+Adlandırma her ASV'ye SILVA'dan bir taksonomi verir; phyloseq de tabloyu biyolojiye çevirir.
+
+### assignTaxonomy and addSpecies
+
+- **assignTaxonomy**: SILVA 132'ye karşı k-mer kullanan naive Bayes sınıflandırıcı. Her seviyede bootstrap ile bir güven değeri hesaplar ve emin olmadığı yerde durur; bu yüzden birçok ASV familya ya da cins düzeyinde kalır.
+- **addSpecies**: türü yalnızca bir referans suşla **harfi harfine birebir eşleşme** varsa ekler; 16S parçasından tür adlandırmanın tek güvenli yolu budur.
+- Eğitim sonucu: yalnızca bakteriler; Firmicutes baskın (185 ASV), ardından Bacteroidetes (20); 232 ASV'nin yalnızca 16'sına tür atanır, çünkü V4 çoğu zaman türleri ayıramaz ve fare bağırsağı veritabanlarında az temsil edilir.
+- Bakteriyel dizilerin çoğu Eukaryota çıkıyorsa okumalar ters yönde olabilir: ters tümleyen (reverse complement) seçeneğini deneyin.
+- mothur ile karşılaştırma: sınıflandırıcı fikri aynıdır; mothur OTU'ları (%97 kümeler) adlandırır, DADA2 birebir ASV'leri.
+
+### phyloseq
+
+ASV tablosu, taksonomi tablosu ve bir metadata tablosu (Sample, Gender, Mouse, Day, When = Early ya da Late; dosya adlarından üretilir) tek bir phyloseq nesnesinde birleştirilir ve Shiny-phyloseq'te incelenir.
+
+| Grafik | Ne gösterir | Eğitim sonucu |
+| --- | --- | --- |
+| Alfa çeşitliliği (Shannon, Simpson) | Her örneğin kendi içindeki çeşitlilik | Erken ve geç arasında belirgin fark yok |
+| Ordinasyon (NMDS) | Hangi örnekler birbirine benziyor | Erken ve geç net biçimde ayrılıyor |
+| Yığılmış çubuk grafik (familya düzeyi, 500'den fazla sayımlı taksonlar) | Her örnekte kimler var | Familyalarda belirgin değişim yok |
+
+Eğitim Krona yerine phyloseq çubuk grafiklerini kullanır. ASV tablosu artı taksonomi, BIOM tablosuyla aynı bilgidir; istenirse BIOM'a, oradan da Krona'ya çevrilebilir.
+
+### Tartışma noktaları
+
+- **Ordinasyon erken ve geçi ayırıyor ama alfa çeşitliliği ve çubuk grafikler ayırmıyor. İkisi birden nasıl doğru olabilir?** Taksonların *sayısı* ve eşitliği aynı kalırken *hangi* taksonların bulunduğu ve oranları değişebilir; NMDS kompozisyondaki bu değişimi yakalar.
+- **Göreli bolluk kompozisyoneldir.** Antibiyotikten sonra Bacteroides %30'dan %60'a çıkıyor. Çoğaldı mı? Şart değil: diğerleri ölmüş olabilir. Gerçek sayılar için spike-in ya da qPCR gerekir.
+- **16S kopya sayısı** genom başına 1 ile yaklaşık 15 arasında değişir (E. coli 7, M. tuberculosis 1) ve oranları çarpıtır; düzeltme araçları vardır ama kusurludur.
+- **Mitokondri ve kloroplastlar 16S verisinde neden çıkıyor?** Bir zamanlar serbest yaşayan bakterilerdi; ribozomal genleri hâlâ bakteriyel görünür. Sınıflandırmadan sonra filtrelenirler.
+

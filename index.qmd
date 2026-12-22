@@ -41,7 +41,7 @@
 
 ## Ders10
 
-*17 Aralık 2024 Salı* tarihinde "Metagenomik" konusu işlendi. [Sunum linki](ders10.qmd)
+*17 Aralık 2024 Salı* tarihinde "Metagenomik" konusu işlendi. [Sunum linki](ders10.qmd) ve [Sunum linki2](ders10b.qmd)
 
 ## Ders11 
 
